@@ -3,296 +3,1496 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>MBA Partner — One Page Site</title>
+<title>MBA Partner — Get Mentored. Get Placed.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#1B2A6B;--navy2:#223278;--orange:#FF8B02;--orange-dark:#D97400;--orange-light:#FFF3E0;--ink:#111114;--ink2:#5A6070;--ink3:#9AA0B0;--bg:#F6F7FB;--surface:#fff;--surface2:#F0F2F8;--line:#E0E4F0;--green:#1A7F4B;--r:18px;--r-sm:12px;--ease:cubic-bezier(.4,0,.2,1)}
-html{scroll-behavior:smooth}
-body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+:root{
+  --navy:#1B2A6B;--navy2:#223278;--navy-light:#2B3D8A;
+  --orange:#FF8B02;--orange-dark:#D97400;--orange-light:#FFF3E0;
+  --star:#E59819;--ink:#111114;--ink2:#5A6070;--ink3:#9AA0B0;
+  --bg:#F6F7FB;--surface:#fff;--surface2:#F0F2F8;
+  --line:#E0E4F0;--green:#1A7F4B;
+  --r:16px;--r-sm:10px;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'Poppins',-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
-.nav{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 4px 28px rgba(0,0,0,.12)}
-.nav-inner{display:flex;align-items:center;gap:16px;height:72px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;cursor:pointer}
-.brand-mark{width:44px;height:44px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px}
-.brand-name{font-size:16px;font-weight:800}
-.brand-tag{font-size:11px;color:rgba(255,255,255,.7);line-height:1.2}
-.nav-links{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
-.nav-link{background:transparent;border:none;color:rgba(255,255,255,.8);padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;transition:.2s}
-.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.12);color:#fff}
-.nav-cta{background:var(--orange);color:#fff;border:none;padding:11px 20px;border-radius:999px;font-weight:700;transition:.2s}
-.nav-cta:hover{background:var(--orange-dark)}
-.mobile-menu{display:none}
-.hero{padding:100px 0 60px;position:relative;overflow:hidden;background:linear-gradient(140deg,var(--navy) 0%,#1c357d 61%,#152262 100%)}
-.hero::before{content:'';position:absolute;top:-80px;right:-120px;width:560px;height:560px;background:radial-gradient(circle,rgba(255,139,2,.18) 0%,transparent 65%);border-radius:50%}
-.hero-grid{display:grid;grid-template-columns:1fr 440px;align-items:center;gap:56px}
-.hero-copy{max-width:560px;color:#fff}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--orange);letter-spacing:.12em;margin-bottom:18px}
+
+@keyframes wordUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* ===== NAV ===== */
+.nav{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 2px 20px rgba(27,42,107,.25)}
+.nav-in{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;flex-shrink:0}
+.brand-mark{width:42px;height:42px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:19px;box-shadow:0 4px 14px rgba(255,139,2,.4)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:16px;font-weight:800;letter-spacing:-.01em;color:#fff}
+.brand-tag{font-size:9.5px;color:rgba(255,255,255,.5);font-weight:500}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-a{font-size:13px;font-weight:500;color:rgba(255,255,255,.75);padding:8px 13px;border-radius:8px;cursor:pointer;border:none;background:transparent;font-family:inherit;transition:color .2s;white-space:nowrap}
+.nav-a:hover,.nav-a.active-link{color:#fff}
+.nav-a.active-link{background:rgba(255,255,255,.1)}
+.nav-sep{width:1px;height:22px;background:rgba(255,255,255,.15);margin:0 4px}
+.nav-call{font-size:13px;font-weight:700;background:var(--orange);color:#fff;padding:9px 20px;border-radius:30px;border:none;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap}
+.nav-call:hover{background:var(--orange-dark);transform:translateY(-1px)}
+.nav-login{font-size:13px;font-weight:600;color:#fff;padding:8px 16px;border-radius:30px;border:1px solid rgba(255,255,255,.3);cursor:pointer;font-family:inherit;background:transparent;transition:.2s}
+.nav-login:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.08)}
+.cart-btn{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:rgba(255,255,255,.8);padding:8px 13px;cursor:pointer;border:none;background:transparent;font-family:inherit;position:relative}
+.cart-btn:hover{color:#fff}
+.cart-count{background:var(--orange);color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.mobile-menu-btn{display:none;align-items:center;justify-content:center;padding:8px;background:transparent;border:none;color:rgba(255,255,255,.8);font-size:22px}
+.mobile-nav{display:none;background:var(--navy2);border-top:1px solid rgba(255,255,255,.1);padding:16px 18px 20px;flex-direction:column;gap:6px}
+.mobile-nav.open{display:flex}
+.mobile-nav-a{font-size:14px;font-weight:500;color:rgba(255,255,255,.8);padding:11px 14px;border-radius:10px;border:none;background:transparent;font-family:inherit;text-align:left}
+.mobile-nav-a:hover{background:rgba(255,255,255,.08);color:#fff}
+.mobile-nav-btns{display:flex;gap:10px;margin-top:8px}
+
+/* ===== TICKER ===== */
+.ticker{background:var(--orange);overflow:hidden;height:36px;display:flex;align-items:center}
+.ticker-inner{display:flex;white-space:nowrap;animation:tickerScroll 28s linear infinite}
+.ticker-item{font-size:12px;font-weight:700;color:#fff;padding:0 36px;display:flex;align-items:center;gap:10px;letter-spacing:.02em}
+.ticker-dot{width:5px;height:5px;background:rgba(255,255,255,.5);border-radius:50%;display:inline-block}
+
+/* ===== PERSONA TOGGLE ===== */
+.persona-strip{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 0;display:flex;justify-content:center;position:sticky;top:68px;z-index:90;box-shadow:0 4px 20px rgba(0,0,0,.03)}
+.persona-toggle{background:var(--surface2);padding:5px;border-radius:40px;display:inline-flex;gap:4px;border:1px solid var(--line)}
+.persona-btn{padding:10px 24px;border-radius:30px;font-size:14px;font-weight:700;color:var(--ink2);background:transparent;border:none;cursor:pointer;transition:all .3s var(--ease)}
+.persona-btn:hover{color:var(--navy)}
+.persona-btn.active{background:var(--orange);color:#fff;box-shadow:0 4px 12px rgba(255,139,2,.25)}
+.persona-view{display:none}
+.persona-view.active{display:block;animation:fadeUp .4s var(--ease)}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(140deg,var(--navy) 0%,#1a3080 60%,#0f1f5a 100%);position:relative;overflow:hidden;padding:0}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;min-height:580px;align-items:center;gap:60px;padding:80px 0 72px}
+.hero-content{position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.12em;margin-bottom:22px;background:rgba(255,139,2,.1);border:1px solid rgba(255,139,2,.25);padding:6px 14px;border-radius:30px}
 .hero-eyebrow i{font-size:14px}
-.hero-title{font-size:56px;line-height:1.02;font-weight:900;margin-bottom:22px}
-.hero-title .accent{color:var(--orange)}
-.hero-text{font-size:18px;color:rgba(255,255,255,.82);max-width:520px;margin-bottom:32px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:999px;padding:16px 28px;font-weight:700;transition:.2s}
-.btn-primary{background:var(--orange);color:#fff}
-.btn-primary:hover{background:var(--orange-dark)}
-.btn-secondary{background:rgba(255,255,255,.08);color:#fff}
-.btn-secondary:hover{background:rgba(255,255,255,.16)}
-.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
-.stat-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:20px}
-.stat-number{font-size:28px;font-weight:800;color:#fff}
-.stat-label{font-size:12px;color:rgba(255,255,255,.75);margin-top:6px;line-height:1.4}
-.hero-image{border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(4,8,38,.24);border:1px solid rgba(255,255,255,.08)}
-.hero-image img{width:100%;height:100%;object-fit:cover;display:block}
-.section{padding:80px 0}
-.section-title{font-size:32px;font-weight:800;color:var(--navy);margin-bottom:12px}
-.section-sub{font-size:16px;color:var(--ink2);max-width:720px;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 30px rgba(29,37,83,.08);transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(29,37,83,.12)}
-.card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--surface2)}
-.card-media img{width:100%;height:100%;object-fit:cover}
-.card-body{padding:22px;display:flex;flex-direction:column;gap:12px}
-.card-label{font-size:12px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.08em}
-.card-title{font-size:20px;font-weight:800;color:var(--navy);line-height:1.2}
-.card-copy{font-size:14px;color:var(--ink2);line-height:1.7;flex:1}
-.card-meta{display:flex;flex-wrap:wrap;gap:12px;color:var(--ink3);font-size:12px}
-.card-price{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--navy)}
-.card-off{font-size:12px;color:var(--green);font-weight:700}
-.card-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
-.card-button{border:none;background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;transition:.2s}
-.card-button:hover{background:var(--orange)}
-.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-.trust-item{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;text-align:center}
-.trust-number{font-size:28px;font-weight:800;color:var(--navy)}
-.trust-text{color:var(--ink2);margin-top:8px;font-size:13px;line-height:1.6}
-.courses-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.courses-copy{max-width:640px}
-.search-bar{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:14px 20px;display:flex;align-items:center;gap:12px;max-width:560px;width:100%}
-.search-bar input{border:none;background:transparent;outline:none;flex:1;font-size:14px;color:var(--ink);font-family:inherit}
-.search-bar i{color:var(--ink3);font-size:18px}
-.filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px}
-.filter-chip{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
-.filter-chip:hover,.filter-chip.active{border-color:var(--orange);background:var(--orange-light);color:var(--navy)}
-.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.testimonial-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:18px;transition:.2s}
-.testimonial-card:hover{transform:translateY(-3px);border-color:var(--orange)}
-.testimonial-top{display:flex;align-items:center;gap:14px}
-.avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;background:var(--orange)}
-.testimonial-name{font-size:15px;font-weight:700;color:var(--navy)}
-.testimonial-detail{font-size:13px;color:var(--ink3)}
-.testimonial-quote{font-size:14px;color:var(--ink2);line-height:1.75;margin-top:4px;flex:1}
-.hof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
-.hof-card{background:radial-gradient(circle at top right,rgba(255,255,255,.14),transparent 70%),linear-gradient(180deg,#1e347f 0%,#14205b 100%);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;gap:0;box-shadow:0 22px 60px rgba(4,9,45,.2)}
-.hof-img{height:200px;width:100%;object-fit:cover;display:block}
-.hof-body{padding:24px;color:#fff;display:flex;flex-direction:column;gap:12px}
-.hof-name{font-size:18px;font-weight:800}
-.hof-school{font-size:13px;opacity:.8}
-.hof-company{font-size:13px;color:var(--orange);font-weight:700}
-.hof-quote{font-size:14px;line-height:1.8;opacity:.95}
-.cta-banner{display:grid;grid-template-columns:1fr auto;gap:30px;background:linear-gradient(110deg,var(--orange),#d67a00);padding:42px 32px;border-radius:24px;color:#fff;margin-top:24px}
-.cta-banner h2{font-size:32px;line-height:1.05}
-.cta-banner p{font-size:16px;max-width:480px}
-.cta-banner .btn-w{background:#fff;color:var(--orange-dark)}
-.footer{background:var(--navy);color:rgba(255,255,255,.8);padding:56px 0 24px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
-.footer-brand p{max-width:320px;line-height:1.8;color:rgba(255,255,255,.65)}
-.footer-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.55);margin-bottom:14px}
+.hero-h1{font-size:56px;font-weight:900;line-height:1.02;letter-spacing:-.04em;color:#fff;margin-bottom:22px}
+.hero-h1 .accent{color:var(--orange)}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.75);line-height:1.65;max-width:520px;font-weight:400;margin-bottom:36px;font-family:'Inter',sans-serif}
+.hero-ctas{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-primary{font-size:15px;font-weight:700;background:var(--orange);color:#fff;padding:15px 30px;border-radius:30px;border:none;cursor:pointer;font-family:inherit;transition:.22s;display:inline-flex;align-items:center;gap:9px}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,139,2,.35)}
+.btn-ghost{font-size:14px;font-weight:600;color:rgba(255,255,255,.85);padding:14px 24px;border-radius:30px;border:1px solid rgba(255,255,255,.25);cursor:pointer;font-family:inherit;background:transparent;transition:.22s;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.08)}
+.hero-social{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-social-lbl{font-size:12px;color:rgba(255,255,255,.45);font-weight:500}
+.social-chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:rgba(255,255,255,.8);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:7px 14px;border-radius:20px;transition:.2s;text-decoration:none}
+.social-chip:hover{background:rgba(255,255,255,.15);color:#fff}
+.social-chip i{font-size:15px}
+.hero-card{position:relative;z-index:2}
+
+/* Hero Image Addition */
+.hero-img-wrap{border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(10,15,40,.4);margin-bottom:-50px;position:relative;z-index:1;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.1)}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+
+.stats-panel{position:relative;z-index:2;background:rgba(255,255,255,.07);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:32px 28px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.stat-item{text-align:center}
+.stat-num{font-size:30px;font-weight:900;letter-spacing:-.04em;color:#fff;line-height:1}
+.stat-num .stat-accent{color:var(--orange)}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.55);margin-top:5px;font-weight:500;line-height:1.4}
+.stat-divider-h{border-left:1px solid rgba(255,255,255,.12);grid-column:2;grid-row:1/3}
+.stats-panel-ft{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px}
+.school-pills{display:flex;flex-wrap:wrap;gap:6px}
+.school-pill{font-size:10px;font-weight:700;color:rgba(255,255,255,.8);background:rgba(255,255,255,.12);padding:4px 10px;border-radius:20px}
+.hero-bg-glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-bg-glow::before{content:"";position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(255,139,2,.12) 0%,transparent 65%);top:-200px;right:-150px;border-radius:50%}
+.hero-bg-glow::after{content:"";position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(43,61,138,.5) 0%,transparent 65%);bottom:-100px;left:-100px;border-radius:50%}
+
+/* ===== TRUST STRIP ===== */
+.trust-sec{padding:40px 0}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.trust-cell{background:var(--surface);padding:28px 20px;text-align:center}
+.trust-num{font-size:28px;font-weight:900;letter-spacing:-.04em;color:var(--navy)}
+.trust-lbl{font-size:12px;color:var(--ink2);margin-top:5px;font-weight:500;line-height:1.4}
+
+/* ===== SECTION LABELS ===== */
+.sec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);margin-bottom:12px}
+.sec-h{font-size:36px;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.1}
+.sec-sub{font-size:16px;color:var(--ink2);line-height:1.6;margin-top:12px;font-family:'Inter',sans-serif}
+
+/* ===== HOW IT WORKS ===== */
+.how-sec{padding:70px 0}
+.how-header{max-width:560px;margin-bottom:52px}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.steps-grid::before{content:"";position:absolute;top:40px;left:60px;right:60px;height:2px;background:linear-gradient(90deg,var(--orange),var(--navy));z-index:0;opacity:.25}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 22px;position:relative;z-index:1}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 4px 14px rgba(27,42,107,.2)}
+.step-card:nth-child(2) .step-num{background:linear-gradient(135deg,var(--navy),var(--navy-light))}
+.step-card:nth-child(3) .step-num{background:linear-gradient(135deg,var(--navy-light),var(--orange-dark))}
+.step-card:nth-child(4) .step-num{background:var(--orange)}
+.step-icon{font-size:22px;margin-bottom:6px;display:block;color:var(--orange)}
+.step-title{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.step-body{font-size:13px;color:var(--ink2);line-height:1.6;font-family:'Inter',sans-serif}
+
+/* ===== HALL OF FAME ===== */
+.hof-sec{padding:70px 0}
+.hof-header{text-align:center;margin-bottom:48px}
+.hof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hof-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.hof-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(26,43,107,.12)}
+.hof-img-wrap{width:100%;aspect-ratio:4/3;background:var(--surface2);overflow:hidden;border-bottom:1px solid var(--line)}
+.hof-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s var(--ease)}
+.hof-card:hover .hof-img-wrap img{transform:scale(1.05)}
+.hof-content{padding:24px;display:flex;flex-direction:column;flex:1}
+.hof-name-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.hof-name{font-size:18px;font-weight:800;color:var(--navy);line-height:1.2}
+.hof-linkedin{background:#000;color:#fff;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;transition:.2s;flex-shrink:0}
+.hof-linkedin:hover{background:var(--orange);transform:scale(1.1)}
+.hof-school{font-size:13px;color:var(--ink2);font-weight:600;margin-bottom:16px;font-family:'Inter',sans-serif}
+.hof-quote{font-size:14px;color:#3C3C40;line-height:1.65;font-family:'Inter',sans-serif;margin-top:auto}
+
+/* ===== BENEFITS ===== */
+.benefits-sec{background:linear-gradient(135deg,var(--navy) 0%,#1a3080 100%);padding:80px 0;position:relative;overflow:hidden}
+.benefits-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.benefits-left .sec-label{color:rgba(255,255,255,.5)}
+.benefits-left .sec-h{color:#fff}
+.benefits-left .sec-sub{color:rgba(255,255,255,.65);margin-bottom:36px}
+.benefits-list{display:flex;flex-direction:column;gap:18px}
+.benefit-item{display:flex;align-items:flex-start;gap:16px}
+.benefit-icon{width:42px;height:42px;border-radius:12px;background:rgba(255,139,2,.15);border:1px solid rgba(255,139,2,.25);display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:19px;flex-shrink:0}
+.benefit-text h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
+.benefit-text p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.5;font-family:'Inter',sans-serif}
+.benefits-right{display:flex;flex-direction:column;gap:14px}
+.b-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:16px;transition:.2s}
+.b-card:hover{background:rgba(255,255,255,.11)}
+.b-card-avatar{width:46px;height:46px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.b-card-info h4{font-size:13px;font-weight:700;color:#fff}
+.b-card-info .b-role{font-size:11px;color:rgba(255,255,255,.5);margin-bottom:4px;font-family:'Inter',sans-serif}
+.b-card-info .b-school{font-size:11px;font-weight:600;color:var(--orange);font-family:'Inter',sans-serif}
+.b-card-quote{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5;font-family:'Inter',sans-serif;margin-top:4px}
+
+/* ===== RESOURCES ===== */
+.resources-sec{padding:70px 0}
+.resources-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.res-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;gap:18px}
+.res-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(26,31,78,.1)}
+.res-icon{width:52px;height:52px;border-radius:14px;background:var(--orange-light);border:1px solid rgba(255,139,2,.2);display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:22px}
+.res-title{font-size:17px;font-weight:700;color:var(--navy)}
+.res-body{font-size:14px;color:var(--ink2);line-height:1.6;font-family:'Inter',sans-serif;flex:1}
+.res-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--orange-dark);text-decoration:none;transition:.2s}
+.res-link:hover{gap:11px}
+
+/* ===== CTA BANNER ===== */
+.cta-banner{margin:0 0 80px;background:linear-gradient(110deg,var(--orange) 0%,#e07000 100%);border-radius:22px;padding:52px 52px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta-banner h2{font-size:32px;font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.1;max-width:480px}
+.cta-banner p{font-size:16px;color:rgba(255,255,255,.85);margin-top:10px;font-family:'Inter',sans-serif}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-white{font-size:14px;font-weight:700;background:#fff;color:var(--orange-dark);padding:14px 26px;border-radius:30px;border:none;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.btn-ghost-white{font-size:14px;font-weight:700;background:transparent;color:#fff;padding:13px 24px;border-radius:30px;border:2px solid rgba(255,255,255,.6);cursor:pointer;font-family:inherit;transition:.2s}
+.btn-ghost-white:hover{background:rgba(255,255,255,.15)}
+
+/* ===== CONTACT ===== */
+.contact-sec{padding:70px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:start}
+.contact-form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:36px}
+.contact-form h3{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--navy);margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:7px;font-family:'Inter',sans-serif}
+.field input,.field textarea{width:100%;font-family:'Inter',sans-serif;font-size:14px;padding:12px 15px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--surface);outline:none;transition:.2s;color:var(--ink)}
+.field input:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,139,2,.1)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field textarea{resize:vertical;min-height:110px}
+.submit-btn{width:100%;background:var(--orange);color:#fff;font-size:15px;font-weight:700;padding:14px;border-radius:30px;border:none;cursor:pointer;font-family:inherit;margin-top:4px}
+.submit-btn:hover{background:var(--orange-dark)}
+.contact-info{display:flex;flex-direction:column;gap:28px}
+.contact-info .sec-h{margin-bottom:8px}
+.contact-chips{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.contact-chip{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;transition:.2s}
+.contact-chip:hover{border-color:var(--orange);background:var(--orange-light);transform:translateX(4px)}
+.contact-chip-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.contact-chip-icon.whatsapp{background:#e9f9ef;color:#25D366}
+.contact-chip-icon.telegram{background:#e8f4fd;color:#0088cc}
+.contact-chip-icon.phone{background:var(--orange-light);color:var(--orange-dark)}
+.contact-chip-info h4{font-size:13px;font-weight:700;color:var(--navy)}
+.contact-chip-info p{font-size:12px;color:var(--ink2);font-family:'Inter',sans-serif}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--navy);padding:52px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:44px}
+.footer-brand .brand-mark{margin-bottom:16px}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.7;font-family:'Inter',sans-serif;max-width:280px;margin-top:14px}
+.footer-col h4{font-size:12px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.09em;margin-bottom:16px}
 .footer-links{display:flex;flex-direction:column;gap:10px}
-.footer-links a{color:rgba(255,255,255,.7);font-size:13px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;transition:.2s}
 .footer-links a:hover{color:#fff}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
-.social-row{display:flex;gap:10px}
-.social-pill{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#fff;transition:.2s}
-.social-pill:hover{background:var(--orange);color:#fff}
-@media(max-width:1040px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.trust-strip{grid-template-columns:repeat(2,1fr)}.hero{padding:80px 0}} 
-@media(max-width:860px){.nav-inner{flex-wrap:wrap}.nav-links{margin-left:0}.grid{grid-template-columns:1fr}.testimonials-grid{grid-template-columns:1fr 1fr}.hof-grid{grid-template-columns:1fr 1fr}.hero-title{font-size:44px}.cta-banner{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}} 
-@media(max-width:620px){.hero{padding:60px 0}.hero-title{font-size:34px}.hero-eyebrow{font-size:11px}.hero-text{font-size:16px}.search-bar{padding:12px 16px}.filter-row{gap:8px}.footer-grid{grid-template-columns:1fr}.trust-strip{grid-template-columns:1fr}.testimonials-grid{grid-template-columns:1fr}.hof-grid{grid-template-columns:1fr}} 
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.4);font-family:'Inter',sans-serif}
+.footer-social{display:flex;gap:10px}
+.footer-social a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:16px;text-decoration:none;transition:.2s}
+.footer-social a:hover{background:var(--orange);color:#fff}
+
+/* RETAINED CARDS FOR DETAIL VIEW */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card:hover,.card:focus-visible{transform:translateY(-5px);box-shadow:0 20px 48px rgba(26,31,78,.13)}
+.card-vis{aspect-ratio:16/9;position:relative;overflow:hidden;background:linear-gradient(100deg,#eee 25%,#f6f6f6 37%,#eee 63%);background-size:200% 100%;animation:shimmerAnim 1.4s linear infinite}
+.card-vis img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s,transform .5s var(--ease)}
+.card-vis img.loaded{opacity:1}
+.card:hover .card-vis img{transform:scale(1.07)}
+.card-vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.3));pointer-events:none}
+.card-vis .badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;font-weight:700;background:#ECEB98;color:#3D3C0A;padding:4px 9px;border-radius:4px}
+.card-vis .vtype{position:absolute;bottom:10px;left:12px;z-index:2;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+.card-title{font-size:15px;font-weight:700;line-height:1.3;margin-bottom:4px;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;overflow:hidden}
+.card-instr{font-size:12px;color:var(--ink2);margin-bottom:6px;font-family:'Inter',sans-serif}
+.card-rating{display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.card-rate-num{font-size:13px;font-weight:700;color:#92590A}
+.stars{display:inline-flex;gap:1px;color:var(--star);font-size:13px}
+.card-rate-cnt{font-size:12px;color:var(--ink2);font-family:'Inter',sans-serif}
+.card-meta{font-size:12px;color:var(--ink2);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-family:'Inter',sans-serif}
+.card-meta span{display:flex;align-items:center;gap:3px}.card-meta i{font-size:13px}
+.card-price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.card-price{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.card-mrp{font-size:13px;color:var(--ink3);text-decoration:line-through}
+.card-off{font-size:11px;font-weight:700;color:var(--green)}
+
+/* TESTI CARDS FOR MODAL ONLY */
+.testi-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 4px 12px rgba(255,139,2,.3)}
+.testi-quote{font-size:14px;color:rgba(255,255,255,.8);line-height:1.65;margin-bottom:16px;font-family:'Inter',sans-serif}
+.testi-name{font-size:13px;font-weight:700;color:#fff}
+.testi-meta{font-size:12px;color:rgba(255,255,255,.5);font-family:'Inter',sans-serif;margin-top:2px}
+
+/* ===== DETAIL / COURSE PAGE ===== */
+.view{display:none}.view.active{display:block}
+.dt-head{padding:40px 0 0}
+.dt-crumb{font-size:13px;color:var(--ink2);margin-bottom:22px;display:flex;align-items:center;gap:7px;font-family:'Inter',sans-serif}
+.dt-crumb a{color:var(--orange-dark);cursor:pointer;font-weight:600}
+.dt-type{font-size:12px;font-weight:700;color:var(--orange);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.dt-title{font-size:38px;font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:14px;max-width:720px;color:var(--navy)}
+.dt-tagline{font-size:17px;color:var(--ink2);line-height:1.5;max-width:600px;font-weight:400;margin-bottom:16px;font-family:'Inter',sans-serif}
+.dt-rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-family:'Inter',sans-serif}
+.dt-rating .num{color:#92590A;font-weight:800}.dt-rating .stars{color:var(--star)}
+.dt-banner{border-radius:var(--r);overflow:hidden;margin:24px 0 0;background:var(--surface2);height:300px;max-height:340px}
+.dt-banner img{width:100%;height:100%;object-fit:cover;display:block;object-position:center 30%}
+.dt-grid{display:grid;grid-template-columns:1fr 310px;gap:48px;padding:32px 0 60px}
+.dt-block{margin-bottom:38px}
+.dt-block h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:16px}
+.dt-desc{font-size:16px;color:#3C3C40;line-height:1.7;font-family:'Inter',sans-serif}
+.feat-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feat-item{display:flex;gap:11px;font-size:14px;align-items:flex-start;line-height:1.4;font-family:'Inter',sans-serif}
+.feat-item i{color:var(--orange);font-size:18px;margin-top:1px;flex-shrink:0}
+.curr-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.curr-num{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.curr-t{font-size:14px;font-weight:700;color:var(--navy)}.curr-s{font-size:13px;color:var(--ink2);margin-top:3px;font-family:'Inter',sans-serif}
+.skeleton{background:var(--surface2);border-radius:var(--r-sm);padding:20px;font-size:14px;color:var(--ink2);font-family:'Inter',sans-serif}
+.mentor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mentor-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
+.mentor-avatar{width:42px;height:42px;border-radius:50%;background:var(--orange-light);color:var(--orange-dark);font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:14px}
+.mentor-name{font-size:14px;font-weight:700;color:var(--navy)}
+.mentor-school{font-size:12px;color:var(--orange-dark);font-weight:600;margin:2px 0 6px}
+.mentor-cred{font-size:12px;color:var(--ink2);line-height:1.5;font-family:'Inter',sans-serif}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 2px;background:none;border:none;font-family:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer;color:var(--navy)}
+.faq-q i{transition:transform .2s;color:var(--ink3);flex-shrink:0}
+.faq-item.open .faq-q i{transform:rotate(180deg);color:var(--orange)}
+.faq-a{font-size:14px;color:var(--ink2);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .25s var(--ease);font-family:'Inter',sans-serif}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:16px}
+.buy{position:sticky;top:96px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0;height:fit-content;box-shadow:0 8px 28px rgba(26,31,78,.1);overflow:hidden}
+.buy-vis{aspect-ratio:16/7;overflow:hidden;background:var(--surface2);max-height:160px}
+.buy-vis img{width:100%;height:100%;object-fit:cover;display:block;object-position:center 30%}
+.buy-pad{padding:20px 22px 22px}
+.variant-group{margin-bottom:14px}
+.variant-label{font-size:10px;font-weight:700;color:var(--ink2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.variant-pills{display:flex;flex-wrap:wrap;gap:7px}
+.variant-pill{font-size:12px;font-weight:600;padding:7px 13px;border-radius:20px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-family:inherit;color:var(--ink);transition:.15s}
+.variant-pill:hover{border-color:var(--orange)}
+.variant-pill.sel{border-color:var(--navy);background:var(--navy);color:#fff}
+.buy-price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px}
+.buy-price{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--navy)}
+.buy-mrp{font-size:15px;color:var(--ink3);text-decoration:line-through;line-height:1}
+.buy-off{font-size:11px;font-weight:700;color:var(--green);background:#E5F4EC;padding:3px 8px;border-radius:20px;line-height:1}
+.buy-urgency{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--orange-dark);background:var(--orange-light);padding:8px 12px;border-radius:10px;margin-bottom:14px;font-family:'Inter',sans-serif}
+.buy-note{font-size:12px;color:var(--ink2);margin-bottom:18px;font-family:'Inter',sans-serif}
+.buy-enroll{width:100%;background:var(--orange);color:#fff;font-size:15px;font-weight:700;padding:14px;border-radius:30px;border:none;cursor:pointer;font-family:inherit;margin-bottom:8px;transition:.2s}
+.buy-enroll:hover{background:var(--orange-dark)}
+.buy-cart{width:100%;background:var(--surface2);color:var(--navy);font-size:14px;font-weight:600;padding:12px;border-radius:30px;border:1px solid var(--line);cursor:pointer;font-family:inherit;transition:.2s}
+.buy-cart:hover{background:var(--line)}
+.buy-incl{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:11px}
+.buy-incl div{font-size:13px;display:flex;gap:10px;align-items:center;color:#3C3C40;font-family:'Inter',sans-serif}.buy-incl i{color:var(--orange);font-size:17px}
+.related-sec{margin:8px 0 64px}
+.related-h{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--navy);margin-bottom:18px}
+
+/* Checkout */
+.co-grid{display:grid;grid-template-columns:1fr 360px;gap:40px;padding:36px 0 80px}
+.co-title{font-size:36px;font-weight:800;letter-spacing:-.03em;margin:36px 0 6px;color:var(--navy)}
+.co-sub{font-size:15px;color:var(--ink2);margin-bottom:8px;font-family:'Inter',sans-serif}
+.co-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:16px}
+.co-panel h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:18px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pay-opt{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:10px;cursor:pointer;transition:.2s}
+.pay-opt.sel{border-color:var(--navy);background:#F0F2F8}
+.pay-opt i{font-size:20px;color:var(--ink)}.pay-opt.sel i{color:var(--navy)}.pay-opt-t{font-size:14px;font-weight:600;color:var(--navy)}
+.pay-note{font-size:12px;color:var(--ink2);margin-top:6px;font-family:'Inter',sans-serif}
+.summary{position:sticky;top:96px;height:fit-content}
+.sum-item{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sum-item-t{font-size:14px;font-weight:700;color:var(--navy)}.sum-item-ty{font-size:12px;color:var(--ink2);font-family:'Inter',sans-serif}
+.sum-item-p{font-size:15px;font-weight:800;white-space:nowrap;color:var(--navy)}
+.sum-remove{font-size:12px;color:var(--orange-dark);cursor:pointer;font-weight:600;margin-top:5px;display:inline-block}
+.sum-row{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;color:var(--ink2);font-family:'Inter',sans-serif}
+.sum-total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;letter-spacing:-.02em;padding-top:14px;margin-top:6px;border-top:2px solid var(--navy);color:var(--navy)}
+.coupon-row{display:flex;gap:8px;margin:8px 0 4px}
+.coupon-row input{flex:1;font-family:'Inter',sans-serif;font-size:13px;padding:10px 12px;border:1px solid var(--line);border-radius:30px;outline:none}
+.coupon-row input:focus{border-color:var(--orange)}
+.coupon-row button{font-size:12px;font-weight:700;color:var(--orange-dark);background:var(--surface2);border:none;padding:0 16px;border-radius:30px;cursor:pointer;font-family:inherit}
+.co-pay-btn{width:100%;background:var(--orange);color:#fff;font-size:15px;font-weight:700;padding:15px;border-radius:30px;border:none;cursor:pointer;font-family:inherit;margin-top:14px;transition:.2s}
+.co-pay-btn:hover{background:var(--orange-dark)}
+.co-empty{text-align:center;padding:90px 20px}
+.co-empty i{font-size:52px;color:var(--ink3);opacity:.5}
+.co-empty p{font-size:17px;color:var(--ink2);margin:18px 0 26px;font-family:'Inter',sans-serif}
+
+/* Drawer + Modals */
+.drawer-overlay{position:fixed;inset:0;background:rgba(17,17,20,.4);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.25s;z-index:250}
+.drawer-overlay.open{opacity:1;visibility:visible}
+.cart-drawer{position:fixed;top:0;right:0;height:100%;width:380px;max-width:92vw;background:var(--surface);box-shadow:-12px 0 40px rgba(17,17,20,.18);transform:translateX(100%);transition:transform .3s var(--ease);z-index:260;display:flex;flex-direction:column}
+.cart-drawer.open{transform:none}
+.cart-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line);font-weight:700;font-size:16px;color:var(--navy)}
+.drawer-close{border:none;background:var(--surface2);width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+.cart-drawer-body{flex:1;overflow-y:auto;padding:6px 22px}
+.cart-drawer-foot{padding:18px 22px;border-top:1px solid var(--line)}
+.cd-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cd-item-t{font-size:14px;font-weight:700;color:var(--navy)}
+.cd-item-v{font-size:12px;color:var(--ink2);margin-top:2px;font-family:'Inter',sans-serif}
+.cd-item-p{font-size:14px;font-weight:800;margin-left:auto;white-space:nowrap;color:var(--navy)}
+.cd-remove{font-size:11px;color:var(--orange-dark);cursor:pointer;font-weight:600}
+.cd-empty{text-align:center;padding:50px 10px;color:var(--ink2);font-size:14px;font-family:'Inter',sans-serif}
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(26,31,78,.45);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.25s;z-index:300;padding:20px}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{background:var(--surface);border-radius:24px;max-width:420px;width:100%;padding:36px;text-align:center;transform:scale(.95);transition:.25s var(--ease)}
+.modal.open .modal-box{transform:scale(1)}
+.modal-ico{width:60px;height:60px;border-radius:50%;background:var(--orange-light);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px}
+.modal-title{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px;color:var(--navy)}
+.modal-text{font-size:14px;color:var(--ink2);line-height:1.6;margin-bottom:26px;font-family:'Inter',sans-serif}
+.modal-actions{display:flex;gap:11px}
+.modal-btn{flex:1;font-size:15px;font-weight:700;padding:13px;border-radius:30px;border:none;cursor:pointer;font-family:inherit}
+.modal-btn.primary{background:var(--orange);color:#fff}
+.modal-btn.ghost{background:var(--surface2);color:var(--ink)}
+.toast-wrap{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;font-size:14px;font-weight:500;padding:14px 22px;border-radius:30px;opacity:0;transform:translateY(12px);transition:.3s var(--ease)}
+.toast.show{opacity:1;transform:translateY(0)}.toast i{color:#5BD08A;font-size:18px}
+.tmodal{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,15,40,.55);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.25s}
+.tmodal.open{opacity:1;visibility:visible}
+.tmodal-box{background:var(--bg);border-radius:24px;width:100%;max-width:900px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 32px 80px rgba(10,15,40,.25);transform:translateY(20px);transition:.25s var(--ease)}
+.tmodal.open .tmodal-box{transform:none}
+.tmodal-head{display:flex;align-items:center;justify-content:space-between;padding:24px 32px;background:var(--navy);flex-shrink:0}
+.tmodal-eyebrow{font-size:11px;font-weight:600;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.tmodal-title{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.tmodal-close{width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;flex-shrink:0}
+.tmodal-close:hover{background:rgba(255,255,255,.25)}
+.tmodal-body{overflow-y:auto;padding:28px 32px 36px;display:flex;flex-direction:column;gap:24px}
+.tmodal-sec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tmodal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tmodal-divider{height:1px;background:var(--line)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .hof-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .mobile-menu-btn{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding:60px 0 52px}
+  .hero-h1{font-size:40px}
+  .hero-card{display:none}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-grid::before{display:none}
+  .benefits-grid{grid-template-columns:1fr;gap:48px}
+  .contact-grid{grid-template-columns:1fr}
+  .resources-grid{grid-template-columns:1fr 1fr}
+  .hof-grid{grid-template-columns:repeat(2,1fr)}
+  .dt-grid,.co-grid{grid-template-columns:1fr;gap:32px}
+  .buy,.summary{position:static}.summary{order:-1}
+  .grid{grid-template-columns:1fr 1fr}
+  .dt-title{font-size:28px}.feat-list,.mentor-grid{grid-template-columns:1fr}
+  .dt-banner{height:220px}
+  .cta-banner{padding:36px 32px}
+  .cta-banner h2{font-size:26px}
+}
+@media(max-width:600px){
+  .wrap{padding:0 18px}
+  .resources-grid{grid-template-columns:1fr}
+  .hof-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .hero-h1{font-size:34px}
+  .sec-h{font-size:28px}
+  .cta-banner h2{font-size:22px}
+  .cta-banner{padding:28px 22px}
+  .footer-grid{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+  .tmodal-grid{grid-template-columns:1fr 1fr}
+  .tmodal-head{padding:20px 22px}.tmodal-body{padding:20px 22px 28px}
+  .steps-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .dt-banner{height:180px}
+  .tmodal-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
+
 <nav class="nav">
-  <div class="wrap nav-inner">
-    <div class="brand" onclick="location.hash='#home'">
+  <div class="wrap nav-in">
+    <div class="brand" onclick="goHome()">
       <div class="brand-mark">M</div>
-      <div>
+      <div class="brand-text">
         <div class="brand-name">MBA Partner</div>
-        <div class="brand-tag">Alumni-led placement support</div>
+        <div class="brand-tag">Initiative by Alumni of Old IIMs</div>
       </div>
     </div>
     <div class="nav-links">
-      <button class="nav-link active" data-target="home">Home</button>
-      <button class="nav-link" data-target="courses">Courses</button>
-      <button class="nav-link" data-target="testimonials">Testimonials</button>
-      <button class="nav-link" data-target="contact">Contact</button>
-      <button class="nav-cta" onclick="window.open('https://chat.whatsapp.com/EdyvGJbQoV9Jj6eC0slSx9','_blank')">Join Community</button>
+      <button class="nav-a active-link" onclick="goHome()">Home</button>
+<button class="nav-a" onclick="window.location.href='courses.html'">
+    Courses
+</button>
+      <button class="nav-a" onclick="window.location.href='yo.html'">Testimonials</button>
+      <a class="nav-a" href="https://drive.google.com/drive/folders/1Ir9BWGjYgYsLJwneq9WoTI6dbDezXS_H" target="_blank">Compendiums</a>
+      <a class="nav-a" href="https://drive.google.com/drive/folders/18bj7C4I4Ro1DcOBfzF6xrEhNI7SmEZe2" target="_blank">Sample CVs</a>
+      <div class="nav-sep"></div>
+      <button class="nav-login" id="loginBtn">Login</button>
+      <a class="nav-call" href="tel:+917042732092">Call Us</a>
+      <button class="cart-btn" id="cartBtn" aria-label="Cart">
+        <i class="ti ti-shopping-cart" style="font-size:18px"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+      <i class="ti ti-menu-2"></i>
+    </button>
+    <button class="cart-btn" id="cartBtnMobile" aria-label="Cart" style="display:none">
+      <i class="ti ti-shopping-cart" style="font-size:18px"></i>
+      <span class="cart-count" id="cartCountMobile">0</span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-a" onclick="goHome();closeMobileNav()">Home</button>
+    <button class="mobile-nav-a" onclick="goToCourses();closeMobileNav()">Courses</button>
+    <button class="mobile-nav-a" onclick="window.location.href='yo.html';closeMobileNav()">Testimonials</button>
+    <a class="mobile-nav-a" href="https://drive.google.com/drive/folders/1Ir9BWGjYgYsLJwneq9WoTI6dbDezXS_H" target="_blank">Compendiums</a>
+    <a class="mobile-nav-a" href="https://drive.google.com/drive/folders/18bj7C4I4Ro1DcOBfzF6xrEhNI7SmEZe2" target="_blank">Sample CVs</a>
+    <div class="mobile-nav-btns">
+      <button class="nav-login" id="loginBtnMobile" style="flex:1">Login</button>
+      <a class="nav-call" href="tel:+917042732092" style="flex:1;text-align:center">Call Us</a>
     </div>
   </div>
 </nav>
-<section class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="hero-eyebrow"><i class="ti ti-star-filled"></i> Initiative by alumni of old IIMs</div>
-      <h1 class="hero-title">Get Mentored. <span class="accent">Get Placed.</span></h1>
-      <p class="hero-text">Placement bootcamps, live consulting projects and case competition prep — built to help MBA aspirants land top offers with real support from alumni mentors.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" onclick="location.hash='#courses'">Explore Courses</button>
-        <button class="btn btn-secondary" onclick="location.hash='#testimonials'">Read Stories</button>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-card"><div class="stat-number">9.6/10</div><div class="stat-label">Average student rating</div></div>
-        <div class="stat-card"><div class="stat-number">5,000+</div><div class="stat-label">Students mentored</div></div>
-        <div class="stat-card"><div class="stat-number">98.7%</div><div class="stat-label">Placed in target domains</div></div>
-        <div class="stat-card"><div class="stat-number">IIM · XLRI</div><div class="stat-label">Mentor schools</div></div>
-      </div>
-    </div>
-    <div class="hero-image"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80" alt="MBA mentorship" loading="lazy"/></div>
-  </div>
-</section>
-<section class="section" id="courses">
-  <div class="wrap">
-    <div class="courses-intro">
-      <div class="courses-copy">
-        <div class="section-label" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--orange);margin-bottom:12px">Our Programs</div>
-        <h2 class="section-title">Courses &amp; Programs</h2>
-        <p class="section-sub">Browse the latest MBA Partner learning tracks built for placement readiness, live consulting exposure and case competition success.</p>
-      </div>
-      <div class="search-bar">
-        <i class="ti ti-search"></i>
-        <input id="courseSearch" type="search" placeholder="Search offerings" aria-label="Search offerings"/>
-      </div>
-    </div>
-    <div class="filter-row" id="filterRow"></div>
-    <div class="grid" id="courseGrid"></div>
-  </div>
-</section>
-<section class="section" id="testimonials" style="background:var(--bg)">
-  <div class="wrap">
-    <div style="margin-bottom:34px">
-      <div class="section-label" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--orange);margin-bottom:12px">Success Stories</div>
-      <h2 class="section-title">Real students, real placements</h2>
-      <p class="section-sub">Hear from MBA aspirants who got CV wins, interview confidence and placement offers through our mentorship and live programs.</p>
-    </div>
-    <div class="testimonials-grid" id="testimonialGrid"></div>
-    <div style="margin-top:56px">
-      <div class="section-label" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--orange);margin-bottom:12px">Hall of Fame</div>
-      <h2 class="section-title">From classroom to corporate</h2>
-      <p class="section-sub">Highlighted alumni stories from successful placement journeys and summer internship wins.</p>
-      <div class="hof-grid" id="hofGrid"></div>
+
+<div class="ticker" id="tickerBar">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<div class="view active" id="view-home">
+
+  <div class="persona-strip">
+    <div class="persona-toggle">
+      <button class="persona-btn active" id="btn-mba" onclick="switchPersona('mba')">MBA Student</button>
+      <button class="persona-btn" id="btn-cat" onclick="switchPersona('cat')">CAT / OMETs Aspirant</button>
     </div>
   </div>
-</section>
-<section class="section" id="contact" style="background:linear-gradient(140deg,#1f356d 0%,#13204f 100%);color:#fff">
-  <div class="wrap">
-    <div style="display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:center">
+
+  <div class="persona-view active" id="pview-mba">
+    <section class="hero">
+      <div class="hero-bg-glow"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow"><i class="ti ti-building-bank"></i> Initiative by Alumni of Old IIMs</div>
+          <h1 class="hero-h1">Get Mentored.<br>Get <span class="accent">Placed.</span></h1>
+          <p class="hero-sub">Join 5,000+ MBA students getting live consulting projects, case competition wins and placement bootcamps — all mentored by alumni from IIM, XLRI & FMS.</p>
+          <div class="hero-ctas">
+            <button class="btn-primary" onclick="goToCourses()"><i class="ti ti-bolt"></i> Explore Courses</button>
+            <a class="btn-ghost" href="https://t.me/+IrnzgXdUKqsyOTZl" target="_blank"><i class="ti ti-brand-telegram"></i> Join Telegram</a>
+          </div>
+          <div class="hero-social">
+            <span class="hero-social-lbl">Community</span>
+            <a class="social-chip" href="https://chat.whatsapp.com/EdyvGJbQoV9Jj6eC0slSx9" target="_blank"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+            <a class="social-chip" href="https://t.me/+IrnzgXdUKqsyOTZl" target="_blank"><i class="ti ti-brand-telegram"></i> Telegram</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-img-wrap reveal">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" />
+          </div>
+          <div class="stats-panel reveal" style="transition-delay:.1s">
+            <div class="stat-item">
+              <div class="stat-num">9.6<span class="stat-accent">/10</span></div>
+              <div class="stat-lbl">Avg. rating by 700+ students</div>
+            </div>
+            <div class="stat-item" style="border-left:1px solid rgba(255,255,255,.12);padding-left:24px">
+              <div class="stat-num">5<span class="stat-accent">K+</span></div>
+              <div class="stat-lbl">Student network &amp; growing</div>
+            </div>
+            <div class="stat-item" style="padding-top:24px;border-top:1px solid rgba(255,255,255,.12)">
+              <div class="stat-num">98<span class="stat-accent">.7%</span></div>
+              <div class="stat-lbl">Placed in desired domain</div>
+            </div>
+            <div class="stat-item" style="padding-top:24px;border-top:1px solid rgba(255,255,255,.12);border-left:1px solid rgba(255,255,255,.12);padding-left:24px">
+              <div class="stat-num" style="font-size:22px">Top<span class="stat-accent"> 1%</span></div>
+              <div class="stat-lbl">Mentors from IIM A/B/C, XLRI, FMS</div>
+            </div>
+            <div style="grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;margin-top:4px">
+              <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:8px;font-weight:600;letter-spacing:.05em">MENTOR SCHOOLS</div>
+              <div class="school-pills">
+                <span class="school-pill">IIM Ahmedabad</span>
+                <span class="school-pill">IIM Bangalore</span>
+                <span class="school-pill">IIM Calcutta</span>
+                <span class="school-pill">XLRI</span>
+                <span class="school-pill">FMS Delhi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="how-sec">
+      <div class="wrap">
+        <div class="how-header">
+          <div class="sec-label">How it works</div>
+          <h2 class="sec-h">From Day 1 to Dream Placement</h2>
+          <p class="sec-sub">A structured, end-to-end track that takes you from onboarding to offer letter.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-num">1</div>
+            <i class="ti ti-file-cv step-icon"></i>
+            <div class="step-title">CV Audit &amp; Profiling</div>
+            <div class="step-body">Mentors review your existing profile, identify gaps, and set a personalized roadmap to a shortlist-worthy CV.</div>
+          </div>
+          <div class="step-card reveal" style="transition-delay:.1s">
+            <div class="step-num">2</div>
+            <i class="ti ti-briefcase step-icon"></i>
+            <div class="step-title">Live Consulting Projects</div>
+            <div class="step-body">Work on real deliverables with Prodmark Consultants over 1–2 months, adding powerful, verifiable CV points.</div>
+          </div>
+          <div class="step-card reveal" style="transition-delay:.2s">
+            <div class="step-num">3</div>
+            <i class="ti ti-trophy step-icon"></i>
+            <div class="step-title">Case Competition Mastery</div>
+            <div class="step-body">Learn from an AIR 1 mentor with 30+ winning PPTs, frameworks, and presentation techniques that beat the crowd.</div>
+          </div>
+          <div class="step-card reveal" style="transition-delay:.3s">
+            <div class="step-num">4</div>
+            <i class="ti ti-users step-icon"></i>
+            <div class="step-title">Placement Bootcamp</div>
+            <div class="step-body">Intensive mock PIs, GDs, domain sessions and ATS-optimised resume building — everything for Day-1 readiness.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hof-sec">
+      <div class="wrap">
+        <div class="hof-header">
+          <div class="sec-label" style="text-align:center">Hall of Fame</div>
+          <h2 class="sec-h" style="text-align:center">From Classroom to Corporate</h2>
+          <p class="sec-sub" style="text-align:center;max-width:520px;margin:12px auto 0">Congratulations to our Hall of Famers for turning ambition into top-tier offers with the guidance of MBA Partner!</p>
+        </div>
+        <div class="hof-grid reveal" id="hofGrid"></div>
+      </div>
+    </section>
+
+    <section class="benefits-sec">
+      <div class="wrap">
+        <div class="benefits-grid">
+          <div class="benefits-left">
+            <div class="sec-label">Why MBA Partner</div>
+            <h2 class="sec-h">Why Students Choose Us</h2>
+            <p class="sec-sub">Committee PORs and graduation internships alone are no longer enough. We close the gap.</p>
+            <div class="benefits-list">
+              <div class="benefit-item reveal">
+                <div class="benefit-icon"><i class="ti ti-certificate"></i></div>
+                <div class="benefit-text">
+                  <h4>Verifiable CV Points</h4>
+                  <p>Real consulting deliverables you can list with confidence, not just participation certificates.</p>
+                </div>
+              </div>
+              <div class="benefit-item reveal" style="transition-delay:.1s">
+                <div class="benefit-icon"><i class="ti ti-users"></i></div>
+                <div class="benefit-text">
+                  <h4>Top 1% Mentors</h4>
+                  <p>Personalized guidance from alumni of IIM A/B/C, XLRI, FMS and other top B-schools.</p>
+                </div>
+              </div>
+              <div class="benefit-item reveal" style="transition-delay:.2s">
+                <div class="benefit-icon"><i class="ti ti-target-arrow"></i></div>
+                <div class="benefit-text">
+                  <h4>Domain-Specific Prep</h4>
+                  <p>Tailored coaching across Finance, Marketing, Strategy, Operations, HR — for any role you target.</p>
+                </div>
+              </div>
+              <div class="benefit-item reveal" style="transition-delay:.3s">
+                <div class="benefit-icon"><i class="ti ti-network"></i></div>
+                <div class="benefit-text">
+                  <h4>5,000+ Student Network</h4>
+                  <p>A peer community that shares insights, referrals, and real-time placement intel.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="benefits-right reveal" id="benefitsCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="resources-sec">
+      <div class="wrap">
+        <div style="text-align:center">
+          <div class="sec-label">Free Resources</div>
+          <h2 class="sec-h">Start Learning, For Free</h2>
+          <p class="sec-sub" style="max-width:500px;margin:12px auto 0">Premium resources curated by IIM alumni — yours to download, no strings attached.</p>
+        </div>
+        <div class="resources-grid">
+          <div class="res-card reveal">
+            <div class="res-icon"><i class="ti ti-book-2"></i></div>
+            <div>
+              <div class="res-title">Case Competition Compendiums</div>
+              <p class="res-body">30+ winning case PPTs, frameworks and best-practice decks from AIR 1 mentors. The fastest way to learn what juries reward.</p>
+            </div>
+            <a class="res-link" href="https://drive.google.com/drive/folders/1Ir9BWGjYgYsLJwneq9WoTI6dbDezXS_H" target="_blank">Download free <i class="ti ti-arrow-right"></i></a>
+          </div>
+          <div class="res-card reveal" style="transition-delay:.1s">
+            <div class="res-icon"><i class="ti ti-file-cv"></i></div>
+            <div>
+              <div class="res-title">Sample CVs from Top B-Schools</div>
+              <p class="res-body">Real CVs from students placed at Amazon, Accenture, Kearney, Pine Labs and more — see exactly what shortlisted profiles look like.</p>
+            </div>
+            <a class="res-link" href="https://drive.google.com/drive/folders/18bj7C4I4Ro1DcOBfzF6xrEhNI7SmEZe2" target="_blank">Download free <i class="ti ti-arrow-right"></i></a>
+          </div>
+          <div class="res-card reveal" style="transition-delay:.2s">
+            <div class="res-icon"><i class="ti ti-message-circle"></i></div>
+            <div>
+              <div class="res-title">Community &amp; Peer Network</div>
+              <p class="res-body">Join the MBA Partner WhatsApp and Telegram communities for live placement intel, peer support, and announcements on new cohorts.</p>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <a class="res-link" href="https://chat.whatsapp.com/EdyvGJbQoV9Jj6eC0slSx9" target="_blank">WhatsApp <i class="ti ti-arrow-right"></i></a>
+              <a class="res-link" href="https://t.me/+IrnzgXdUKqsyOTZl" target="_blank">Telegram <i class="ti ti-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="persona-view" id="pview-cat">
+    <section class="hero" style="background:linear-gradient(140deg, #101c4f 0%, #172a72 60%, var(--navy) 100%);">
+      <div class="hero-bg-glow"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow"><i class="ti ti-rosette"></i> Mentored by 99+ Percentilers</div>
+          <h1 class="hero-h1">Crack CAT & Top OMETs.<br>Master your <span class="accent">GDPI.</span></h1>
+          <p class="hero-sub">Comprehensive prep, mentorship from IIM alumni, and foolproof GDPI strategies to get you into your dream B-School.</p>
+          <div class="hero-ctas">
+            <button class="btn-primary" onclick="goToCourses()"><i class="ti ti-bolt"></i> View Prep Programs</button>
+            <a class="btn-ghost" href="#" target="_blank"><i class="ti ti-brand-whatsapp"></i> Join CAT Community</a>
+          </div>
+          <div class="hero-social">
+            <span class="hero-social-lbl">Community</span>
+            <a class="social-chip" href="#" target="_blank"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+            <a class="social-chip" href="#" target="_blank"><i class="ti ti-brand-telegram"></i> Telegram</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-img-wrap reveal">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80" />
+          </div>
+          <div class="stats-panel reveal" style="transition-delay:.1s">
+            <div class="stat-item">
+              <div class="stat-num">99<span class="stat-accent">+</span></div>
+              <div class="stat-lbl">Mentors are Top Percentilers</div>
+            </div>
+            <div class="stat-item" style="border-left:1px solid rgba(255,255,255,.12);padding-left:24px">
+              <div class="stat-num">500<span class="stat-accent">+</span></div>
+              <div class="stat-lbl">IIM Calls Secured</div>
+            </div>
+            <div class="stat-item" style="padding-top:24px;border-top:1px solid rgba(255,255,255,.12)">
+              <div class="stat-num">1<span class="stat-accent">-on-1</span></div>
+              <div class="stat-lbl">Personalized GDPI Coaching</div>
+            </div>
+            <div class="stat-item" style="padding-top:24px;border-top:1px solid rgba(255,255,255,.12);border-left:1px solid rgba(255,255,255,.12);padding-left:24px">
+              <div class="stat-num" style="font-size:22px">End<span class="stat-accent">-to-End</span></div>
+              <div class="stat-lbl">Profile Building & SOP Prep</div>
+            </div>
+            <div style="grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;margin-top:4px">
+              <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:8px;font-weight:600;letter-spacing:.05em">TARGET B-SCHOOLS</div>
+              <div class="school-pills">
+                <span class="school-pill">IIM BLACKI</span>
+                <span class="school-pill">XLRI</span>
+                <span class="school-pill">FMS</span>
+                <span class="school-pill">SPJIMR</span>
+                <span class="school-pill">MDI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="how-sec">
+      <div class="wrap">
+        <div class="how-header">
+          <div class="sec-label">The Strategy</div>
+          <h2 class="sec-h">Your Roadmap to IIMs</h2>
+          <p class="sec-sub">From syllabus completion to final interview conversion, we walk the path with you.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-num">1</div>
+            <i class="ti ti-books step-icon"></i>
+            <div class="step-title">Conceptual Clarity</div>
+            <div class="step-body">Master Quant, DILR, and VARC with curated masterclasses and structured materials designed by 99+ percentilers.</div>
+          </div>
+          <div class="step-card reveal" style="transition-delay:.1s">
+            <div class="step-num">2</div>
+            <i class="ti ti-target step-icon"></i>
+            <div class="step-title">Mock Tests & Analysis</div>
+            <div class="step-body">Attempt high-quality mocks that simulate CAT conditions, followed by rigorous 1-on-1 performance analysis.</div>
+          </div>
+          <div class="step-card reveal" style="transition-delay:.2s">
+            <div class="step-num">3</div>
+            <i class="ti ti-chart-arrows step-icon"></i>
+            <div class="step-title">Profile Building</div>
+            <div class="step-body">Identify gaps in your profile. Work on certifications and live projects that make your IIM application stand out.</div>
+          </div>
+          <div class="step-card reveal" style="transition-delay:.3s">
+            <div class="step-num">4</div>
+            <i class="ti ti-message-2 step-icon"></i>
+            <div class="step-title">GDPI & WAT Bootcamp</div>
+            <div class="step-body">Intensive Mock PIs with actual IIM alumni panels, GD practice, and WAT framing techniques to clear the final hurdle.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits-sec" style="background:linear-gradient(135deg, #101c4f 0%, #172a72 100%);">
+      <div class="wrap">
+        <div class="benefits-grid">
+          <div class="benefits-left">
+            <div class="sec-label">Why CAT Aspirants Choose Us</div>
+            <h2 class="sec-h">Beyond Just Formulas</h2>
+            <p class="sec-sub">Securing an IIM seat requires more than academic prep. We build your complete profile.</p>
+            <div class="benefits-list">
+              <div class="benefit-item reveal">
+                <div class="benefit-icon"><i class="ti ti-microphone-2"></i></div>
+                <div class="benefit-text">
+                  <h4>Mock PI with IIM Panels</h4>
+                  <p>Practice interviews with actual alumni from your target colleges to eliminate blind spots.</p>
+                </div>
+              </div>
+              <div class="benefit-item reveal" style="transition-delay:.1s">
+                <div class="benefit-icon"><i class="ti ti-writing"></i></div>
+                <div class="benefit-text">
+                  <h4>SOP & WAT Frameworks</h4>
+                  <p>Learn how to craft compelling Statements of Purpose and structure your WAT essays under time pressure.</p>
+                </div>
+              </div>
+              <div class="benefit-item reveal" style="transition-delay:.2s">
+                <div class="benefit-icon"><i class="ti ti-bulb"></i></div>
+                <div class="benefit-text">
+                  <h4>Current Affairs Mastery</h4>
+                  <p>Weekly digests and curated topics to ensure you dominate any Group Discussion.</p>
+                </div>
+              </div>
+              <div class="benefit-item reveal" style="transition-delay:.3s">
+                <div class="benefit-icon"><i class="ti ti-id"></i></div>
+                <div class="benefit-text">
+                  <h4>Form Filling Assistance</h4>
+                  <p>Strategic guidance on selecting specializations, filling out forms to highlight strengths, and targeting the right colleges.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="benefits-right reveal">
+            <div class="b-card">
+              <div class="b-card-avatar">A</div>
+              <div class="b-card-info">
+                <div class="b-role">Converted IIM Ahmedabad</div>
+                <h4>Ananya K.</h4>
+                <div class="b-school">99.8%ile</div>
+                <div class="b-card-quote">"The Mock PI panel was tougher than the actual IIM A interview. It made the real thing feel like a breeze!"</div>
+              </div>
+            </div>
+            <div class="b-card">
+              <div class="b-card-avatar">R</div>
+              <div class="b-card-info">
+                <div class="b-role">Converted XLRI Jamshedpur</div>
+                <h4>Rohan M.</h4>
+                <div class="b-school">XAT 99.4%ile</div>
+                <div class="b-card-quote">"Their GD material and current affairs coverage gave me the exact talking points I needed."</div>
+              </div>
+            </div>
+            <div class="b-card">
+              <div class="b-card-avatar">S</div>
+              <div class="b-card-info">
+                <div class="b-role">Converted FMS Delhi</div>
+                <h4>Sneha T.</h4>
+                <div class="b-school">CAT 99.6%ile</div>
+                <div class="b-card-quote">"The profile building guidance helped me justify my gap year beautifully in the interview."</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="resources-sec">
+      <div class="wrap">
+        <div style="text-align:center">
+          <div class="sec-label">Free Prep Material</div>
+          <h2 class="sec-h">Your Arsenal for CAT</h2>
+          <p class="sec-sub" style="max-width:500px;margin:12px auto 0">Downloadable frameworks and guides crafted by 99+ percentilers.</p>
+        </div>
+        <div class="resources-grid">
+          <div class="res-card reveal">
+            <div class="res-icon"><i class="ti ti-math-function"></i></div>
+            <div>
+              <div class="res-title">Quant Formula Booklets</div>
+              <p class="res-body">A comprehensive cheat sheet of all essential formulas, shortcuts, and theorems for Arithmetic, Algebra, and Geometry.</p>
+            </div>
+            <a class="res-link" href="#" target="_blank">Download free <i class="ti ti-arrow-right"></i></a>
+          </div>
+          <div class="res-card reveal" style="transition-delay:.1s">
+            <div class="res-icon"><i class="ti ti-news"></i></div>
+            <div>
+              <div class="res-title">Top 50 GD Topics 2024</div>
+              <p class="res-body">Curated list of highly probable Group Discussion topics with balanced arguments and data points to use.</p>
+            </div>
+            <a class="res-link" href="#" target="_blank">Download free <i class="ti ti-arrow-right"></i></a>
+          </div>
+          <div class="res-card reveal" style="transition-delay:.2s">
+            <div class="res-icon"><i class="ti ti-list-check"></i></div>
+            <div>
+              <div class="res-title">SOP Writing Framework</div>
+              <p class="res-body">A step-by-step template on how to connect your past experiences with your future MBA goals logically and impactfully.</p>
+            </div>
+            <a class="res-link" href="#" target="_blank">Download free <i class="ti ti-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div> <div class="wrap">
+    <div class="cta-banner reveal">
       <div>
-        <div class="section-label" style="color:rgba(255,255,255,.85);">Get in touch</div>
-        <h2 class="section-title" style="color:#fff">Let’s build your MBA placement plan</h2>
-        <p class="section-sub" style="color:rgba(255,255,255,.82);max-width:540px">Reach out to learn which program fits your profile, campus goals and target roles.</p>
+        <h2>Ready to land your dream placement?</h2>
+        <p>Join 5,000+ students who've already transformed their MBA journey with MBA Partner.</p>
       </div>
-      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px;backdrop-filter:blur(12px)">
-        <p style="font-size:14px;margin-bottom:20px;color:rgba(255,255,255,.82);">Call or message us for expert guidance from MBA alumni mentors.</p>
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <a class="btn btn-secondary" href="tel:+917042732092">+91 70427 32092</a>
-          <a class="btn btn-secondary" href="https://chat.whatsapp.com/EdyvGJbQoV9Jj6eC0slSx9" target="_blank">WhatsApp Community</a>
-          <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1Ir9BWGjYgYsLJwneq9WoTI6dbDezXS_H" target="_blank">Compendiums</a>
+      <div class="cta-btns">
+        <button class="btn-white" onclick="goToCourses()">Browse courses</button>
+        <a class="btn-ghost-white" href="https://chat.whatsapp.com/EdyvGJbQoV9Jj6eC0slSx9" target="_blank"><i class="ti ti-brand-whatsapp"></i> Join community</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="contact-sec">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="sec-label">Get in Touch</div>
+          <h2 class="sec-h">Set Up an Enquiry</h2>
+          <p class="sec-sub">Have questions about our programs? Reach out and a mentor will get back to you within 24 hours.</p>
+          <div class="contact-chips">
+            <a class="contact-chip" href="https://chat.whatsapp.com/EdyvGJbQoV9Jj6eC0slSx9" target="_blank">
+              <div class="contact-chip-icon whatsapp"><i class="ti ti-brand-whatsapp"></i></div>
+              <div class="contact-chip-info"><h4>WhatsApp Community</h4><p>Join 5,000+ students for live updates</p></div>
+            </a>
+            <a class="contact-chip" href="https://t.me/+IrnzgXdUKqsyOTZl" target="_blank">
+              <div class="contact-chip-icon telegram"><i class="ti ti-brand-telegram"></i></div>
+              <div class="contact-chip-info"><h4>Telegram Channel</h4><p>Announcements and resources</p></div>
+            </a>
+            <a class="contact-chip" href="tel:+917042732092">
+              <div class="contact-chip-icon phone"><i class="ti ti-phone"></i></div>
+              <div class="contact-chip-info"><h4>+91 70427 32092</h4><p>Mon – Sat, 9 AM – 8 PM IST</p></div>
+            </a>
+          </div>
+        </div>
+        <div class="contact-form reveal">
+          <h3>Send us a message</h3>
+          <div class="field"><label>Your name</label><input placeholder="Ananya Sharma"/></div>
+          <div class="field-row">
+            <div class="field"><label>Email</label><input type="email" placeholder="you@email.com"/></div>
+            <div class="field"><label>Phone</label><input placeholder="+91 …"/></div>
+          </div>
+          <div class="field"><label>College / Target B-School</label><input placeholder="IIM Ahmedabad"/></div>
+          <div class="field"><label>Message</label><textarea placeholder="Tell us what you're looking for…"></textarea></div>
+          <button class="submit-btn" onclick="showToast('Message sent! We will be in touch within 24 hours.')">Submit enquiry</button>
         </div>
       </div>
     </div>
-  </div>
-</section>
-<footer class="footer">
-  <div class="wrap footer-grid">
-    <div>
-      <div class="brand" style="cursor:default;margin-bottom:18px"><div class="brand-mark">M</div><div style="margin-left:12px"><div class="brand-name">MBA Partner</div><div class="brand-tag">Alumni-led placement support</div></div></div>
-      <p>We help MBA students get placed at top companies with live projects, placement bootcamps, and case competition coaching led by alumni of old IIMs.</p>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand" style="cursor:default">
+            <div class="brand-mark">M</div>
+            <div class="brand-text">
+              <div class="brand-name">MBA Partner</div>
+              <div class="brand-tag">Initiative by Alumni of Old IIMs</div>
+            </div>
+          </div>
+          <p>We help MBA students get placed at their dream companies through live consulting projects, case competition prep, and expert-mentored placement bootcamps.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Programs</h4>
+          <div class="footer-links">
+            <a onclick="goToCourses();return false;" href="#">Placement Bootcamp</a>
+            <a onclick="goToCourses();return false;" href="#">Live Projects</a>
+            <a onclick="goToCourses();return false;" href="#">Case Competitions</a>
+            <a onclick="goToCourses();return false;" href="#">Certifications</a>
+            <a onclick="goToCourses();return false;" href="#">Combo Bundles</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <div class="footer-links">
+            <a href="https://drive.google.com/drive/folders/1Ir9BWGjYgYsLJwneq9WoTI6dbDezXS_H" target="_blank">Compendiums</a>
+            <a href="https://drive.google.com/drive/folders/18bj7C4I4Ro1DcOBfzF6xrEhNI7SmEZe2" target="_blank">Sample CVs</a>
+            <a href="https://www.mbapartner.in/testimonials" target="_blank">Testimonials</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="footer-links">
+            <a href="https://chat.whatsapp.com/EdyvGJbQoV9Jj6eC0slSx9" target="_blank">WhatsApp Community</a>
+            <a href="https://t.me/+IrnzgXdUKqsyOTZl" target="_blank">Telegram Channel</a>
+            <a href="tel:+917042732092">+91 70427 32092</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 MBA Partner. Initiative by Alumni of Old IIMs. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="https://chat.whatsapp.com/EdyvGJbQoV9Jj6eC0slSx9" target="_blank" title="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+          <a href="https://t.me/+IrnzgXdUKqsyOTZl" target="_blank" title="Telegram"><i class="ti ti-brand-telegram"></i></a>
+        </div>
+      </div>
     </div>
-    <div class="footer-col"><h4>Programs</h4><div class="footer-links"><a href="#courses">Placement Bootcamp</a><a href="#courses">Live Projects</a><a href="#courses">Case Competitions</a><a href="#courses">Certifications</a></div></div>
-    <div class="footer-col"><h4>Resources</h4><div class="footer-links"><a href="https://drive.google.com/drive/folders/1Ir9BWGjYgYsLJwneq9WoTI6dbDezXS_H" target="_blank">Compendiums</a><a href="https://drive.google.com/drive/folders/18bj7C4I4Ro1DcOBfzF6xrEhNI7SmEZe2" target="_blank">Sample CVs</a><a href="#testimonials">Stories</a></div></div>
-    <div class="footer-col"><h4>Connect</h4><div class="footer-links"><a href="https://chat.whatsapp.com/EdyvGJbQoV9Jj6eC0slSx9" target="_blank">WhatsApp</a><a href="https://t.me/+IrnzgXdUKqsyOTZl" target="_blank">Telegram</a><a href="tel:+917042732092">+91 70427 32092</a></div></div>
+  </footer>
+</div>
+
+<div class="view" id="view-detail">
+  <nav class="nav" style="position:relative;top:auto">
+    </nav>
+  <div class="wrap">
+    <div class="dt-head">
+      <div class="dt-crumb"><a onclick="goHome()">Home</a> <i class="ti ti-chevron-right" style="font-size:13px"></i> <a onclick="goToCourses()">Courses</a> <i class="ti ti-chevron-right" style="font-size:13px"></i> <span id="bcTitle"></span></div>
+      <div class="dt-type" id="dType"></div>
+      <div class="dt-title" id="dTitle"></div>
+      <div class="dt-tagline" id="dTagline"></div>
+      <div class="dt-rating" id="dRating"></div>
+      <div class="dt-banner"><img id="dBanner" alt=""/></div>
+    </div>
+    <div class="dt-grid">
+      <div>
+        <div class="dt-block"><h3>Overview</h3><div class="dt-desc" id="dDesc"></div></div>
+        <div class="dt-block"><h3>What's included</h3><div class="feat-list" id="dFeats"></div></div>
+        <div class="dt-block"><h3>Curriculum</h3><div id="dCurriculum"></div></div>
+        <div class="dt-block"><h3>Meet your mentors</h3><div class="mentor-grid" id="dMentors"></div></div>
+        <div class="dt-block"><h3>FAQs</h3><div class="faq-list" id="dFaq"></div></div>
+      </div>
+      <div><div class="buy">
+        <div class="buy-vis"><img id="buyImg" alt=""/></div>
+        <div class="buy-pad">
+          <div id="dVariants"></div>
+          <div class="buy-price-row" id="dPriceRow"></div>
+          <div class="buy-urgency"><i class="ti ti-flame"></i> Next cohort starting soon · limited slots</div>
+          <div class="buy-note" id="dNote">One-time payment · Lifetime access</div>
+          <button class="buy-enroll" id="dEnroll">Enroll now</button>
+          <button class="buy-cart" id="dCart">Add to cart</button>
+          <div class="buy-incl">
+            <div><i class="ti ti-certificate"></i> Certificate + CV points</div>
+            <div><i class="ti ti-users"></i> Mentored by IIM alumni</div>
+            <div><i class="ti ti-headset"></i> Community &amp; support access</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <div class="related-sec reveal"><h3 class="related-h">You might also like</h3><div class="grid" id="dRelated"></div></div>
   </div>
-  <div class="wrap footer-bottom"><div>© 2026 MBA Partner. Initiative by Alumni of Old IIMs.</div><div class="social-row"><a class="social-pill" href="https://chat.whatsapp.com/EdyvGJbQoV9Jj6eC0slSx9" target="_blank"><i class="ti ti-brand-whatsapp"></i></a><a class="social-pill" href="https://t.me/+IrnzgXdUKqsyOTZl" target="_blank"><i class="ti ti-brand-telegram"></i></a></div></div>
-</footer>
+</div>
+
+<div class="view" id="view-checkout">
+  <div class="wrap">
+    <div class="dt-crumb" style="padding-top:40px"><a onclick="goHome()">Home</a> <i class="ti ti-chevron-right" style="font-size:13px"></i> <a onclick="goToCourses()">Courses</a> <i class="ti ti-chevron-right" style="font-size:13px"></i> <span>Checkout</span></div>
+    <div id="checkoutBody"></div>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Cart">
+  <div class="cart-drawer-head"><span>Your cart</span><button class="drawer-close" id="drawerClose">&times;</button></div>
+  <div class="cart-drawer-body" id="cartDrawerBody"></div>
+  <div class="cart-drawer-foot" id="cartDrawerFoot"></div>
+</aside>
+
+<div class="tmodal" id="testiModal">
+  <div class="tmodal-box" role="dialog" aria-modal="true">
+    <div class="tmodal-head">
+      <div>
+        <div class="tmodal-eyebrow">MBA Partner Community</div>
+        <div class="tmodal-title">Student Testimonials &amp; Hall of Fame</div>
+      </div>
+      <button class="tmodal-close" id="testiModalClose">&times;</button>
+    </div>
+    <div class="tmodal-body">
+      <div class="tmodal-sec-label">What Students Say</div>
+      <div class="tmodal-grid" id="modalTestiGrid"></div>
+      <div class="tmodal-divider"></div>
+      <div class="tmodal-sec-label">🏆 Hall of Fame — From Classroom to Corporate</div>
+      <div class="tmodal-grid" id="hofModalGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-ico" id="modalIco"><i class="ti ti-info-circle"></i></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-text" id="modalText"></div>
+    <div class="modal-actions">
+      <button class="modal-btn ghost" id="modalClose">Close</button>
+      <button class="modal-btn primary" id="modalAction">Continue</button>
+    </div>
+  </div>
+</div>
+<div class="toast-wrap" id="toastWrap"></div>
+
 <script>
-const CARDS=[
-  {id:'flagship-bundle',type:'Combo',title:'Complete Placement Bundle',label:'Best value',desc:'Bootcamp, live project and case prep in one guided path.',price:13999,off:'Save ₹501',rating:4.9,meta:'40+ hrs · All levels',img:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80'},
-  {id:'placement-bootcamp',type:'Bootcamp',title:'Placement Bootcamp',label:'Bestseller',desc:'CV building, mock interviews and domain sessions for Day-1 readiness.',price:7499,off:null,rating:4.8,meta:'6+ hrs · All levels',img:'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80'},
-  {id:'bootcamp-live',type:'Combo',title:'Bootcamp + Live Project',label:null,desc:'Real consulting experience paired with placement training.',price:11499,off:'4% off',rating:4.8,meta:'16+ hrs · All levels',img:'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80'},
-  {id:'case-dominate',type:'Case Prep',title:'Dominating Case Competitions',label:'High impact',desc:'Win case competitions with frameworks and real submission decks.',price:3499,off:'13% off',rating:4.9,meta:'10+ hrs · All levels',img:'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&w=900&q=80'},
-  {id:'live-1',type:'Live Project',title:'Live Project — One Domain',label:null,desc:'Build real project deliverables with industry mentors.',price:4000,off:'11% off',rating:4.6,meta:'4+ hrs · Beginner',img:'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80'},
-  {id:'live-2',type:'Live Project',title:'Live Project — Two Domains',label:null,desc:'Double exposure across two business domains.',price:7500,off:'6% off',rating:4.7,meta:'8+ hrs · Intermediate',img:'https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=900&q=80'},
-  {id:'adv-excel',type:'Certification',title:'Advanced Excel',label:null,desc:'Master formulas, dashboards and automation.',price:1199,off:null,rating:4.6,meta:'8+ hrs · Beginner',img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80'},
-  {id:'power-bi',type:'Certification',title:'Power BI Certification',label:null,desc:'Build dynamic dashboards for MBA career advantage.',price:1499,off:null,rating:4.7,meta:'10+ hrs · Beginner',img:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80'}
+/* ===== DATA ===== */
+const DOMAINS=[
+  {key:'marketing',label:'Marketing'},{key:'finance',label:'Finance'},{key:'operations',label:'Operations'},
+  {key:'hr',label:'HR'},{key:'strategy',label:'Strategy'}
 ];
-const CATEGORIES=[
-  {key:'all',label:'All'},
-  {key:'combo',label:'Combos'},
-  {key:'bootcamp',label:'Bootcamps'},
-  {key:'live',label:'Live Projects'},
-  {key:'case',label:'Case Prep'},
-  {key:'cert',label:'Certifications'}
+const CATS=[
+  {key:'combo',label:'Combos'},{key:'bootcamp',label:'Placement bootcamp'},
+  {key:'live',label:'Live projects'},{key:'case',label:'Case competitions'},{key:'cert',label:'Certifications'}
+];
+const IMG=(id,w)=> id.startsWith('http') ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w||800}&q=70`;
+const COURSES=[
+  {id:'flagship-bundle',cat:'combo',type:'Flagship bundle',img:'photo-1454165804606-c3d57bc86b40',badge:'Best value',rating:4.9,students:4120,level:'All levels',hours:'40+ hrs',instr:'IIM alumni · Prodmark',title:'The Complete Placement Bundle',sub:'Bootcamp, a 2-month live project and case competition prep — everything in one track.',tagline:'Everything you need — from a killer CV to dominating case rounds.',desc:'Our most complete offering. Combines the Placement Bootcamp, a 2-month live consulting project, and case competition mentorship into a single guided track.',price:13999,mrp:14500,off:'Save ₹501',feats:['3–5 expert-reviewed CV slots','5–7 mock PI sessions','2-month live project (Prodmark)','30+ winning case PPTs (AIR 1)','Canva Premium (1 year)','Priority community support'],curriculum:[{t:'Onboarding & profiling',s:'Goal setting and CV audit'},{t:'CV & PI mastery',s:'Reviews and mock interviews'},{t:'Live consulting project',s:'Real deliverables over 2 months'},{t:'Case competition sprint',s:'Frameworks and winning decks'}],optionGroups:[{id:'domain',label:'Choose your live project domain',type:'single',required:true,options:DOMAINS}]},
+  {id:'placement-bootcamp',cat:'bootcamp',type:'Solo',img:'photo-1521737604893-d14cc237f11d',badge:'Bestseller',rating:4.8,students:6240,level:'All levels',hours:'6+ hrs',instr:'IIM alumni panel',title:'Placement Bootcamp',sub:'CV building, mock interviews and core domain sessions to make you Day-1 ready.',tagline:'Our flagship placement programme to make you Day-1 ready.',desc:'Covers CV building, personal interview prep and core domain sessions with personalised feedback from IIM alumni.',price:7499,mrp:7999,off:null,feats:['3–5 expert-reviewed CV slots','7 mock PI sessions','6 hours of live domain sessions','ATS-ready resume templates'],curriculum:[{t:'CV building',s:'Draft, review, ATS optimisation'},{t:'Domain sessions',s:'6 hours across core domains'},{t:'Mock interviews',s:'7 sessions with feedback'}],optionGroups:[{id:'tier',label:'Choose your plan',type:'single',required:true,options:[{key:'master',label:'Master',default:true,price:7499,mrp:7999,feats:['5 expert-reviewed CV slots','7 mock PI sessions','7 mock GDs','6 hours of live domain sessions']},{key:'mini',label:'Mini',price:5499,mrp:5999,feats:['3 expert-reviewed CV slots','5 mock PI sessions','5 mock GDs']}]}]},
+  {id:'bootcamp-case',cat:'bootcamp',type:'Combo',img:'photo-1552664730-d307ca884978',badge:null,rating:4.7,students:2110,level:'Intermediate',hours:'12+ hrs',instr:'IIM alumni · AIR 1',title:'Bootcamp + Case Competitions',sub:'Win case competitions while landing placements.',tagline:'Placement training plus case competition mastery.',desc:'A dual-track for consulting aspirants.',price:9499,mrp:9999,off:'5% off',feats:['5 CV slots','30+ winning case PPTs','AIR 1 mentorship','Canva Pro included'],curriculum:[]},
+  {id:'bootcamp-live',cat:'bootcamp',type:'Combo',img:'photo-1517245386807-bb43f82c33c4',badge:null,rating:4.8,students:1890,level:'All levels',hours:'16+ hrs',instr:'IIM alumni · Prodmark',title:'Bootcamp + Live Project',sub:'Real consulting experience paired with full placement training.',tagline:'Work on a real live project while preparing for placements.',desc:'Pairs the Placement Bootcamp with a 2-month live project at Prodmark Consultants.',price:11499,mrp:11999,off:'4% off',feats:['5 CV slots','2-month live project','10 live sessions','Real consulting deliverables'],curriculum:[],optionGroups:[{id:'domain',label:'Choose your live project domain',type:'single',required:true,options:DOMAINS}]},
+  {id:'live-1',cat:'live',type:'Internship',img:'photo-1542744173-8e7e53415bb0',badge:null,rating:4.6,students:3320,level:'Beginner',hours:'4+ hrs',instr:'Prodmark Consultants',title:'Live Project — 1 Domain',sub:'Pick any one domain, build real deliverables and earn 5 verifiable CV points.',tagline:'Real consulting deliverables with Prodmark Consultants.',desc:'Pick one domain and work on real deliverables over 1–2 months.',price:4000,mrp:4500,off:'11% off',feats:['4 hours of live sessions','5 verifiable CV points','1–2 month tenure','Real client deliverables'],curriculum:[],optionGroups:[{id:'domain',label:'Choose your domain',type:'single',required:true,options:DOMAINS}]},
+  {id:'live-2',cat:'live',type:'Internship',img:'photo-1531973576160-7125cd663d86',badge:null,rating:4.7,students:2480,level:'Intermediate',hours:'8+ hrs',instr:'Prodmark Consultants',title:'Live Project — 2 Domains',sub:'Double the exposure across two domains with an AI-ready CV outcome.',tagline:'Cross-domain exposure with an AI-ready CV outcome.',desc:'Work across two domains for double the exposure and 10 CV points.',price:7500,mrp:7999,off:'6% off',feats:['8 hours of live sessions','10 verifiable CV points','AI-ready CV build','Cross-domain exposure'],curriculum:[],optionGroups:[{id:'domain',label:'Choose 2 domains',type:'multi',exact:2,required:true,options:DOMAINS}]},
+  {id:'case-dominate',cat:'case',type:'Standalone',img:'photo-1567427017947-545c5f8d16ad',badge:'Bestseller',rating:4.9,students:5010,level:'All levels',hours:'10+ hrs',instr:'AIR 1 mentor',title:'Dominating Case Competitions',sub:'Learn to win from an AIR 1 mentor with 30+ winning PPTs and frameworks.',tagline:'Learn to win case competitions from an AIR 1 mentor.',desc:'Access 30+ winning PPTs, frameworks and presentation techniques.',price:3499,mrp:3999,off:'13% off',feats:['AIR 1 mentor','30+ winning case PPTs','Framework masterclass','Canva Pro included'],curriculum:[]},
+  {id:'case-live',cat:'case',type:'Combo',img:'photo-1543286386-713bdd548da4',badge:null,rating:4.7,students:1450,level:'Intermediate',hours:'14+ hrs',instr:'AIR 1 · Prodmark',title:'Case Competitions + Live Project',sub:'Combine case wins with real consulting experience.',tagline:'Double your CV impact.',desc:'Combine case competition wins with a real live consulting project.',price:8499,mrp:8999,off:'6% off',feats:['30+ winning PPTs','4 verifiable CV points','Live consulting project','Canva Pro included'],curriculum:[],optionGroups:[{id:'domain',label:'Choose your live project domain',type:'single',required:true,options:DOMAINS}]},
+  {id:'adv-excel',cat:'cert',type:'Certification',img:'photo-1460925895917-afdab827c52f',badge:null,rating:4.6,students:7820,level:'Beginner',hours:'8+ hrs',instr:'Industry trainers',title:'Advanced Excel',sub:'Formulas, pivot tables, dashboards and automation.',tagline:'Master Excel skills that show up on your CV immediately.',desc:'Formulas, pivot tables, dashboards and automation through real-world projects.',price:1199,mrp:1499,off:null,feats:['Real-world projects','Pivot tables & dashboards','Formula & automation mastery','Completion certificate'],curriculum:[]},
+  {id:'power-bi',cat:'cert',type:'Certification',img:'photo-1551288049-bebda4e38f71',badge:null,rating:4.7,students:5630,level:'Beginner',hours:'10+ hrs',instr:'Industry trainers',title:'Power BI Certification',sub:'Build real-time dynamic dashboards.',tagline:'Flexible learning that fits your MBA schedule.',desc:'Build real-time dynamic dashboards with a career-focused curriculum.',price:1499,mrp:null,off:null,feats:['Real-time dynamic dashboards','Career-focused curriculum','Flexible self-paced learning','Completion certificate'],curriculum:[]}
+];
+
+const COMPARE_ROWS=[
+  {label:'Price',fn:c=>fmt(c.price)},
+  {label:'CV review slots',fn:c=>c.feats.find(f=>f.toLowerCase().includes('cv slot'))||'—'},
+  {label:'Mock PI / GD sessions',fn:c=>c.feats.find(f=>f.toLowerCase().includes('pi')||f.toLowerCase().includes('mock'))||'—'},
+  {label:'Live project',fn:c=>c.feats.find(f=>f.toLowerCase().includes('project'))||'—'},
+  {label:'Case competition prep',fn:c=>c.feats.find(f=>f.toLowerCase().includes('case')||f.toLowerCase().includes('ppt'))||'—'},
+  {label:'Canva Pro',fn:c=>c.feats.some(f=>f.toLowerCase().includes('canva'))?'✓':'—'},
+  {label:'Completion certificate',fn:c=>c.feats.some(f=>f.toLowerCase().includes('certificate'))?'✓':'—'},
+  {label:'Level',fn:c=>c.level},
+  {label:'Duration',fn:c=>c.hours},
+];
+
+const MENTORS=[
+  {initials:'IA',name:'[Mentor name]',school:'IIM Ahmedabad',cred:'[1-line credential]'},
+  {initials:'XL',name:'[Mentor name]',school:'XLRI Jamshedpur',cred:'[1-line credential]'},
+  {initials:'FM',name:'[Mentor name]',school:'FMS Delhi',cred:'[1-line credential]'},
+  {initials:'IB',name:'[Mentor name]',school:'IIM Bangalore',cred:'[1-line credential]'}
+];
+const FAQS=[
+  {q:'How is this delivered — live or recorded?',a:'Sessions run live online with mentors, and recordings are shared afterward for anyone who misses a slot.'},
+  {q:'When does the next batch start?',a:'New batches open on a rolling basis. Please contact us to confirm the current cohort start date.'},
+  {q:"What happens if I'm not satisfied?",a:'Please contact us directly — we will do our best to resolve any concerns.'},
+  {q:'How long do I have access to materials?',a:'Access and validity windows are confirmed at enrollment.'},
+  {q:'Will I get a certificate at the end?',a:'Yes — every program includes a completion certificate plus CV-ready points you can list on your resume.'},
+  {q:'How do I reach my mentor if I have doubts?',a:'Through the MBA Partner community on WhatsApp/Telegram, plus dedicated doubt-clearing slots during the program.'}
 ];
 const TESTIMONIALS=[
-  {name:'Paluk',school:'IIM Bangalore ’26',outcome:'Accenture Strategy',quote:'The mentors helped me get CVs and mocks right. I landed my dream consulting role because of their support.'},
-  {name:'Bhaskarananda Boro',school:'IIM Bangalore ’26',outcome:'IIFL Finance — SIP',quote:'Their finance mentoring and CV boost helped me crack IIFL Finance with confidence.'},
-  {name:'Dheeraj Acharya',school:'IIM Bangalore ’26',outcome:'Samsung PM',quote:'The bootcamp saved me from FOMO and built the confidence I needed for my interviews.'},
-  {name:'Rutuja Thorat',school:'IIM Calcutta ’26',outcome:'Accenture Strategy',quote:'The platform cleared the information asymmetry and helped me secure my SIP role.'},
-  {name:'Prem',school:'IIM Lucknow ’26',outcome:'Amazon AFBP',quote:'The 1-on-1 mentorship and group discussions made my prep stronger and more focused.'},
-  {name:'Shrutika Ruia',school:'IIM Kozhikode ’26',outcome:'Summer Internship',quote:'CV support and quick responses kept me motivated and helped me land a top SIP.'}
+  {name:'Nishant Khandelwal',school:'IIM Ahmedabad',outcome:'IIM ABC Convert',quote:'MBA Partner made all the difference. Mentors helped me frame my story and navigate GDPI from a 10% convert chance to actually getting in.'},
+  {name:'Shen Shaji',school:'IIM Bangalore',outcome:'Product Management · Media.Net',quote:'Mentors support was immense. My CV was boosted through Live Projects and the Bootcamp shaped my SIP prep. Landed my dream PM role at Media.Net!'},
+  {name:'Rutuja Thorat',school:'IIM Calcutta',outcome:'Strategy · Accenture',quote:'MBA Partner cleared the information asymmetry for me. Guidance from mentors who were alumni of my own college helped me land Accenture Strategy SIP.'},
+  {name:'Aayushi Gupta',school:'FMS Delhi',outcome:'Amazon',quote:'Being a fresher is haunting in MBA. Live projects and placement prep from great mentors really made the difference. True savior!'},
+  {name:'Shruti Satdeve',school:'IIM Udaipur',outcome:'Accenture Strategy',quote:'Live projects at MBA Partner really helped boost my CV and my SIP interview was totally on the project. Placements Bootcamp made it a cakewalk.'},
+  {name:'Hemang Agarwal',school:'MDI Gurgaon',outcome:'Reliance Group',quote:'My journey with MBA Partner began with Case Comp sessions and their Live Project further elevated my CV, leading to an amazing SIP at Reliance Group.'},
+  {name:'Akula Vamsi',school:'SPJIMR',outcome:'Finance · JM Financials',quote:'As an engineer aiming for Finance roles, it looked difficult. Finance Bootcamp coupled with a live project helped me crack a Finance SIP.'},
+  {name:'Shikhar Kapoor',school:'IIM Kozhikode',outcome:'Pine Labs',quote:'Live projects gave my CV the high-stakes experience it was missing. SIP interview felt incredibly smooth. ATS keywords helped get desired shortlists.'},
+  {name:'Tanisha Sen',school:'IIM Ranchi',outcome:'Times of India',quote:'From GDPI course to live projects, case comps and placements prep — MBA Partner was with me at every step. Got into Times of India!'},
+  {name:'Utsav Jain',school:'NMIMS Mumbai',outcome:'Big 4',quote:'Despite workex with KPMG, my CV lacked finance orientation. MBA Partner helped with the right projects and I got through even in a sluggish market.'},
+  {name:'Megha Bhattacharya',school:'IIM Mumbai',outcome:'Kearney',quote:'As a fresher I was afraid of SIPs, but hands-on experience from live projects was a definitive turning point in my interview at Kearney.'}
 ];
 const HOF=[
-  {name:'Nishant Khandelwal',school:'IIM Ahmedabad',company:'IIM ABC Convert',quote:'The mentors helped me craft my GDPI story and convert when odds were low.',img:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80'},
-  {name:'Shen Shaji',school:'IIM Bangalore',company:'Media.Net PM',quote:'Live projects boosted my CV and the bootcamp shaped my prep for my dream role.',img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80'},
-  {name:'Rutuja Thorat',school:'IIM Calcutta',company:'Accenture Strategy',quote:'I got the strategy internship thanks to targeted mentorship and real prep.',img:'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80'}
+  {name:'Nishant Khandelwal',school:'IIM Ahmedabad',company:'IIM ABC Convert',quote:'Mentors helped me craft my story for GDPI — went from 10% convert chance to actually getting in.', img:'https://static.wixstatic.com/media/67e5e0_9adcddd217334ce5818c5156afc9b22a~mv2.jpg/v1/crop/x_0,y_54,w_400,h_239/fill/w_550,h_329,fp_0.50_0.50,lg_1,q_80,enc_avif,quality_auto/1743480492229.jpg'},
+  {name:'Shen Shaji',school:'IIM Bangalore',company:'Media.Net — Product Mgmt',quote:'Live Projects boosted my CV and the Bootcamp shaped my SIP prep. Landed my dream PM role!', img:'https://static.wixstatic.com/media/67e5e0_44e10e2b5f034b028e21f1a59d58f4f9~mv2.jpg/v1/fill/w_550,h_329,fp_0.57_0.17,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/1742217638011.jpg'},
+  {name:'Rutuja Thorat',school:'IIM Calcutta',company:'Accenture Strategy',quote:'MBA Partner cleared the information asymmetry for me. Got into Accenture Strategy for my SIP.', img:'https://static.wixstatic.com/media/67e5e0_cd37e4ff87d54ce2bef947d27e341bbd~mv2.jpg/v1/crop/x_0,y_507,w_1571,h_938/fill/w_550,h_329,fp_0.50_0.50,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG-20241218-WA0007_edited.jpg'},
 ];
-const FILTERS=[
-  {key:'all',label:'All'},
-  {key:'combo',label:'Combos'},
-  {key:'bootcamp',label:'Bootcamps'},
-  {key:'live',label:'Live Projects'},
-  {key:'case',label:'Case Prep'},
-  {key:'cert',label:'Certifications'}
+const BENEFIT_CARDS=[
+  {name:'Aayushi Gupta',role:'Amazon',school:'FMS Delhi',quote:'Being a fresher is haunting in MBA. Live projects and placement prep from great mentors made the real difference. True savior!',img:'https://static.wixstatic.com/media/67e5e0_da6685676ed34031bded6493ce07b29c~mv2.jpg/v1/fill/w_59,h_59,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/1757962449391.jpg'},
+  {name:'Shruti Satdeve',role:'Accenture Strategy',school:'IIM Udaipur',quote:'Live projects at MBA Partner really helped boost my CV and my SIP interview was totally based on the project.'},
+  {name:'Megha Bhattacharya',role:'Kearney',school:'IIM Mumbai',quote:'Hands-on experience from live projects was a definitive turning point in my SIP interview at Kearney.'},
 ];
-let activeFilter='all';
-const courseGrid=document.getElementById('courseGrid');
-const filterRow=document.getElementById('filterRow');
-const courseSearch=document.getElementById('courseSearch');
-const navButtons=document.querySelectorAll('.nav-link');
-function fmt(num){return '₹'+Number(num).toLocaleString('en-IN');}
-function renderFilters(){filterRow.innerHTML=FILTERS.map(f=>`<button class="filter-chip${f.key==='all'?' active':''}" data-filter="${f.key}">${f.label}</button>`).join('');filterRow.querySelectorAll('.filter-chip').forEach(btn=>btn.addEventListener('click',()=>{filterRow.querySelectorAll('.filter-chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');activeFilter=btn.dataset.filter;renderCourses();}))}
-function cardMarkup(course){return `
-  <article class="card">
-    <div class="card-media"><img src="${course.img}" alt="${course.title}" loading="lazy"/></div>
-    <div class="card-body">
-      <div class="card-label">${course.type}${course.label?` · ${course.label}`:''}</div>
-      <div class="card-title">${course.title}</div>
-      <div class="card-copy">${course.desc}</div>
-      <div class="card-meta"><span>${course.meta}</span><span>★ ${course.rating.toFixed(1)}</span></div>
-      <div class="card-footer"><div class="card-price">${fmt(course.price)}</div>${course.off?`<div class="card-off">${course.off}</div>`:''}<button class="card-button" onclick="window.location.hash='#testimonials'">Enroll</button></div>
-    </div>
-  </article>`}
-function renderCourses(){const query=courseSearch.value.trim().toLowerCase();const items=CARDS.filter(c=>{
-    const matchFilter=activeFilter==='all'?true:c.type.toLowerCase().includes(activeFilter)||c.id.includes(activeFilter);
-    const matchQuery=!query||`${c.title} ${c.desc} ${c.type}`.toLowerCase().includes(query);
-    return matchFilter&&matchQuery;
-  });
-  courseGrid.innerHTML=items.length?items.map(cardMarkup).join(''):'<div style="grid-column:1/-1;text-align:center;color:var(--ink3);padding:40px 0;font-size:15px">No matching courses found.</div>';
+
+/* ===== UTILITIES ===== */
+const fmt=n=>'₹'+Number(n).toLocaleString('en-IN');
+const byId=id=>COURSES.find(c=>c.id===id);
+const stars=r=>{let h='';for(let i=1;i<=5;i++)h+=`<i class="ti ${r>=i?'ti-star-filled':(r>=i-.5?'ti-star-half-filled':'ti-star')}"></i>`;return h;};
+
+let cart=[],activeCat='all',query='',sort='popular',appliedCoupon=null;
+let detailState={courseId:null,selected:{}};
+let compareSlots=[null,null,null,null];
+let cpickerSlotIdx=null;
+const SORTS=[{key:'popular',label:'Most popular'},{key:'rating',label:'Highest rated'},{key:'priceLow',label:'Price: low to high'},{key:'priceHigh',label:'Price: high to low'},{key:'discount',label:'Biggest discount'}];
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+function observeReveals(scope){(scope||document).querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));}
+
+function syncCart(){
+  const n=cart.length;
+  document.getElementById('cartCount').textContent=n;
+  document.getElementById('cartCountMobile').textContent=n;
 }
-function renderTestimonials(){document.getElementById('testimonialGrid').innerHTML=TESTIMONIALS.map(t=>`<div class="testimonial-card"><div class="testimonial-top"><div class="avatar" style="background:var(--orange)">${t.name.charAt(0)}</div><div><div class="testimonial-name">${t.name}</div><div class="testimonial-detail">${t.school} · ${t.outcome}</div></div></div><p class="testimonial-quote">"${t.quote}"</p></div>`).join('');}
-function renderHOF(){document.getElementById('hofGrid').innerHTML=HOF.map(h=>`<div class="hof-card"><img class="hof-img" src="${h.img}" alt="${h.name}" loading="lazy"/><div class="hof-body"><div class="hof-name">${h.name}</div><div class="hof-school">${h.school}</div><div class="hof-company">${h.company}</div><div class="hof-quote">"${h.quote}"</div></div></div>`).join('');}
-function handleHash(){const hash=window.location.hash.slice(1)||'home';const target=document.getElementById(hash);
-  if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}navButtons.forEach(btn=>btn.classList.toggle('active',btn.dataset.target===hash));}
-function initNav(){navButtons.forEach(btn=>btn.addEventListener('click',()=>{const target=btn.dataset.target;window.location.hash=target;handleHash();}));}
-window.addEventListener('hashchange',handleHash);
-courseSearch.addEventListener('input',renderCourses);
-window.addEventListener('DOMContentLoaded',()=>{renderFilters();renderCourses();renderTestimonials();renderHOF();handleHash();initNav();});
+function removeFromCart(i){cart.splice(i,1);syncCart();renderCheckout();}
+function showToast(msg){
+  const w=document.getElementById('toastWrap');
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML='<i class="ti ti-circle-check"></i>'+msg;
+  w.appendChild(t);requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),300);},2400);
+}
+
+/* ===== TICKER ===== */
+function initTicker(){
+  const items=['9.6/10 Avg. Rating','5,000+ Students','98.7% Placed in Desired Domain','IIM · XLRI · FMS Mentors','Live Consulting Projects','AIR 1 Case Mentor','30+ Winning Case PPTs','Canva Pro Included'];
+  const inner=document.getElementById('tickerInner');
+  const html=items.map(t=>`<span class="ticker-item">${t}<span class="ticker-dot"></span></span>`).join('');
+  inner.innerHTML=html+html; // duplicate for seamless loop
+}
+
+/* ===== PERSONA TOGGLE ===== */
+function switchPersona(p) {
+  // Update Buttons
+  document.querySelectorAll('.persona-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + p).classList.add('active');
+
+  // Update Views
+  document.querySelectorAll('.persona-view').forEach(v => {
+    v.classList.remove('active');
+    // Reset reveals so animation replays
+    v.querySelectorAll('.reveal').forEach(r => r.classList.remove('in'));
+  });
+  
+  const target = document.getElementById('pview-' + p);
+  target.classList.add('active');
+  
+  // Re-observe animations on new content
+  observeReveals(target);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ===== MOBILE NAV ===== */
+document.getElementById('mobileMenuBtn').onclick=()=>{
+  const nav=document.getElementById('mobileNav');
+  nav.classList.toggle('open');
+};
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');}
+
+/* ===== ROUTING ===== */
+function show(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome(){
+  show('home');
+  history.pushState(null,'','#');
+}
+function goToCourses(){
+  show('home');
+  setTimeout(()=>{
+    const el=document.getElementById('courses-section');
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  },50);
+}
+function goToDetail(id){
+  show('detail');
+  renderDetail(id);
+  history.pushState(null,'','#/course/'+id);
+}
+function goToCheckout(){
+  show('checkout');
+  renderCheckout();
+  history.pushState(null,'','#/checkout');
+}
+window.onpopstate=()=>{
+  const h=location.hash||'';
+  if(h.startsWith('#/course/')){show('detail');renderDetail(decodeURIComponent(h.replace('#/course/','')));}
+  else if(h==='#/checkout'){show('checkout');renderCheckout();}
+  else show('home');
+};
+
+/* ===== HOME RENDERS ===== */
+function renderHallOfFame(){
+  const el=document.getElementById('hofGrid');
+  if(!el)return;
+  el.innerHTML=HOF.map(h=>`<div class="hof-card reveal">
+    <div class="hof-img-wrap">
+      <img src="${IMG(h.img, 500)}" alt="${h.name}" loading="lazy"/>
+    </div>
+    <div class="hof-content">
+      <div class="hof-name-row">
+        <span class="hof-name">${h.name}</span>
+        <a href="#" class="hof-linkedin" aria-label="LinkedIn Profile"><i class="ti ti-brand-linkedin"></i></a>
+      </div>
+      <div class="hof-school">${h.school}</div>
+      <div class="hof-quote">"${h.quote}"</div>
+    </div>
+  </div>`).join('');
+}
+function renderBenefitsCards(){
+  const el=document.getElementById('benefitsCards');
+  if(!el)return;
+  el.innerHTML=BENEFIT_CARDS.map(b=>`<div class="b-card"><div class="b-card-avatar">${b.name.charAt(0)}</div><div class="b-card-info"><div class="b-role">${b.role}</div><h4>${b.name}</h4><div class="b-school">${b.school}</div><div class="b-card-quote">"${b.quote}"</div></div></div>`).join('');
+}
+
+/* ===== CATALOG ===== */
+function sortList(list){
+  const a=list.slice();
+  if(sort==='popular')a.sort((x,y)=>y.students-x.students);
+  if(sort==='rating')a.sort((x,y)=>y.rating-x.rating);
+  if(sort==='priceLow')a.sort((x,y)=>x.price-y.price);
+  if(sort==='priceHigh')a.sort((x,y)=>y.price-x.price);
+  if(sort==='discount')a.sort((x,y)=>(y.mrp?y.mrp-y.price:0)-(x.mrp?x.mrp-x.price:0));
+  return a;
+}
+
+function cardHtml(c){
+  return `<div class="card reveal" data-open="${c.id}" tabindex="0" role="button" aria-label="View ${c.title}">
+    <div class="card-vis">${c.badge?`<span class="badge">${c.badge}</span>`:''}<img data-src="${IMG(c.img,640)}" alt="${c.title}"/><span class="vtype">${c.type}</span></div>
+    <div class="card-body">
+      <div class="card-title">${c.title}</div>
+      <div class="card-instr">${c.instr}</div>
+      <div class="card-rating"><span class="card-rate-num">${c.rating.toFixed(1)}</span><span class="stars">${stars(c.rating)}</span><span class="card-rate-cnt">(${c.students.toLocaleString('en-IN')})</span></div>
+      <div class="card-meta"><span><i class="ti ti-clock"></i>${c.hours}</span><span><i class="ti ti-stairs"></i>${c.level}</span></div>
+      <div class="card-price-row"><span class="card-price">${fmt(c.price)}</span>${c.mrp?`<span class="card-mrp">${fmt(c.mrp)}</span>`:''}${c.off?`<span class="card-off">${c.off}</span>`:''}</div>
+    </div>
+  </div>`;
+}
+function loadImg(img){img.onload=()=>img.classList.add('loaded');img.src=img.dataset.src;if(img.complete&&img.naturalWidth)img.classList.add('loaded');}
+function wireCards(scope){
+  scope.querySelectorAll('.card[data-open]').forEach(el=>{
+    el.onclick=()=>goToDetail(el.dataset.open);
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goToDetail(el.dataset.open);}});
+  });
+  scope.querySelectorAll('.card-vis img[data-src]').forEach(loadImg);
+}
+
+/* ===== DETAIL ===== */
+function variantGroupHtml(g){
+  const sel=detailState.selected[g.id];const isMulti=g.type==='multi';
+  return `<div class="variant-group" data-gid="${g.id}">
+    <div class="variant-label">${g.label}${g.exact?' (pick '+g.exact+')':''}</div>
+    <div class="variant-pills">${g.options.map(o=>{
+      const active=isMulti?(sel||[]).includes(o.key):sel===o.key;
+      const priceTag=o.price!=null?` · ${fmt(o.price)}`:'';
+      return `<button type="button" class="variant-pill ${active?'sel':''}" data-gid="${g.id}" data-key="${o.key}">${o.label}${priceTag}</button>`;
+    }).join('')}</div>
+  </div>`;
+}
+function resolveVariant(c){
+  let price=c.price,mrp=c.mrp,feats=c.feats,labels=[];
+  (c.optionGroups||[]).forEach(g=>{
+    const sel=detailState.selected[g.id];
+    if(g.type==='single'){const opt=g.options.find(o=>o.key===sel);if(opt){if(opt.price!=null){price=opt.price;mrp=opt.mrp;feats=opt.feats||feats;}else{labels.push(opt.label+' domain');}}}
+    else if(g.type==='multi'){const keys=sel||[];const chosen=g.options.filter(o=>keys.includes(o.key));if(chosen.length)labels.push(chosen.map(o=>o.label).join(' + ')+' domains');}
+  });
+  return{price,mrp,feats,label:labels.join(' · ')};
+}
+function groupsSatisfied(c){return(c.optionGroups||[]).every(g=>{if(g.required===false)return true;const sel=detailState.selected[g.id];if(g.type==='multi')return sel&&sel.length===(g.exact||1);return!!sel;});}
+function selectVariant(c,g,key){
+  if(g.type==='multi'){const arr=detailState.selected[g.id]?detailState.selected[g.id].slice():[];const idx=arr.indexOf(key);if(idx>-1){arr.splice(idx,1);}else{if(g.exact&&arr.length>=g.exact){showToast('You can pick up to '+g.exact+' — remove one first');return;}arr.push(key);}detailState.selected[g.id]=arr;}
+  else{detailState.selected[g.id]=key;}
+  renderVariantUI(c);
+}
+function renderVariantUI(c){
+  const wrap=document.getElementById('dVariants');
+  if(c.optionGroups&&c.optionGroups.length){wrap.innerHTML=c.optionGroups.map(variantGroupHtml).join('');wrap.querySelectorAll('.variant-pill').forEach(btn=>{const g=c.optionGroups.find(g=>g.id===btn.dataset.gid);btn.onclick=()=>selectVariant(c,g,btn.dataset.key);});}
+  else{wrap.innerHTML='';}
+  updateBuyBoxPricing(c);
+}
+function updateBuyBoxPricing(c){
+  const v=resolveVariant(c);
+  let p=`<span class="buy-price">${fmt(v.price)}</span>`;
+  if(v.mrp)p+=`<span class="buy-mrp">${fmt(v.mrp)}</span><span class="buy-off">${Math.round((v.mrp-v.price)/v.mrp*100)}% off</span>`;
+  document.getElementById('dPriceRow').innerHTML=p;
+  document.getElementById('dNote').textContent=v.mrp?`You save ${fmt(v.mrp-v.price)} · one-time payment`:'One-time payment · lifetime access';
+  document.getElementById('dFeats').innerHTML=(v.feats||c.feats).map(f=>`<div class="feat-item"><i class="ti ti-circle-check"></i><span>${f}</span></div>`).join('');
+}
+function addToCart(c){
+  if(!groupsSatisfied(c)){showToast('Please make a selection above before continuing');return false;}
+  const v=resolveVariant(c);cart.push({...c,price:v.price,mrp:v.mrp,variantLabel:v.label});syncCart();showToast(c.title+' added to cart'+(v.label?' · '+v.label:''));return true;
+}
+function renderMentors(){
+  document.getElementById('dMentors').innerHTML=MENTORS.map(m=>`<div class="mentor-card"><div class="mentor-avatar">${m.initials}</div><div class="mentor-name">${m.name}</div><div class="mentor-school">${m.school}</div><div class="mentor-cred">${m.cred}</div></div>`).join('');
+}
+function renderFaq(){
+  document.getElementById('dFaq').innerHTML=FAQS.map((f,i)=>`<div class="faq-item" data-i="${i}"><button class="faq-q" aria-expanded="false"><span>${f.q}</span><i class="ti ti-chevron-down"></i></button><div class="faq-a">${f.a}</div></div>`).join('');
+  document.querySelectorAll('.faq-q').forEach(btn=>btn.onclick=()=>{const item=btn.closest('.faq-item');const open=item.classList.toggle('open');btn.setAttribute('aria-expanded',open);});
+}
+function renderRelated(c){
+  const pool=COURSES.filter(x=>x.id!==c.id);
+  let picks=pool.filter(x=>x.cat!==c.cat).sort((a,b)=>b.rating-a.rating).slice(0,3);
+  if(picks.length<3){const more=pool.filter(x=>!picks.includes(x)).sort((a,b)=>b.rating-a.rating);picks=picks.concat(more).slice(0,3);}
+  const el=document.getElementById('dRelated');el.innerHTML=picks.map(cardHtml).join('');wireCards(el);
+}
+function renderDetail(id){
+  const c=byId(id);if(!c){goHome();return;}
+  detailState={courseId:c.id,selected:{}};
+  (c.optionGroups||[]).forEach(g=>{if(g.type==='single'){const d=g.options.find(o=>o.default);if(d)detailState.selected[g.id]=d.key;}});
+  document.getElementById('bcTitle').textContent=c.title;
+  document.getElementById('dType').textContent=c.type;
+  document.getElementById('dTitle').textContent=c.title;
+  document.getElementById('dTagline').textContent=c.tagline;
+  document.getElementById('dRating').innerHTML=`<span class="num">${c.rating.toFixed(1)}</span> <span class="stars">${stars(c.rating)}</span> <span>(${c.students.toLocaleString('en-IN')} students)</span> · <span>${c.level}</span> · <span>${c.hours}</span>`;
+  document.getElementById('dBanner').src=IMG(c.img,1400);
+  document.getElementById('buyImg').src=IMG(c.img,640);
+  document.getElementById('dDesc').textContent=c.desc;
+  document.getElementById('dCurriculum').innerHTML=(c.curriculum&&c.curriculum.length)?c.curriculum.map((m,i)=>`<div class="curr-item"><div class="curr-num">${i+1}</div><div><div class="curr-t">${m.t}</div><div class="curr-s">${m.s}</div></div></div>`).join(''):`<div class="skeleton">Detailed curriculum will be added once official content is provided.</div>`;
+  renderMentors();renderFaq();renderVariantUI(c);
+  document.getElementById('dCart').onclick=()=>addToCart(c);
+  document.getElementById('dEnroll').onclick=()=>{if(addToCart(c))goToCheckout();};
+  renderRelated(c);window.scrollTo(0,0);observeReveals(document.getElementById('view-detail'));
+}
+
+/* ===== CHECKOUT ===== */
+function renderCheckout(){
+  const body=document.getElementById('checkoutBody');
+  if(!cart.length){body.innerHTML=`<div class="co-empty"><i class="ti ti-shopping-cart-off"></i><p>Your cart is empty.</p><button class="buy-enroll" style="max-width:220px;margin:0 auto" onclick="goToCourses()">Browse courses</button></div>`;return;}
+  const total=cart.reduce((s,c)=>s+c.price,0),mrpTotal=cart.reduce((s,c)=>s+(c.mrp||c.price),0),saved=mrpTotal-total;
+  const couponDiscount=appliedCoupon?Math.round(total*appliedCoupon.pct/100):0;
+  const grandTotal=total-couponDiscount;
+  body.innerHTML=`<div class="co-title">Checkout</div><div class="co-sub">${cart.length} item${cart.length>1?'s':''} in your cart</div>
+  <div class="co-grid"><div>
+    <div class="co-panel"><h3>Your details</h3>
+      <div class="field"><label>Full name</label><input placeholder="Ananya Sharma"/></div>
+      <div class="field-row"><div class="field"><label>Email</label><input type="email" placeholder="you@email.com"/></div><div class="field"><label>Phone</label><input placeholder="+91 …"/></div></div>
+      <div class="field"><label>College / B-School</label><input placeholder="IIM …"/></div>
+    </div>
+    <div class="co-panel"><h3>Payment method</h3>
+      <div class="pay-opt sel" data-pay="upi"><i class="ti ti-qrcode"></i><div class="pay-opt-t">UPI / QR</div></div>
+      <div class="pay-opt" data-pay="card"><i class="ti ti-credit-card"></i><div class="pay-opt-t">Credit / Debit card</div></div>
+      <div class="pay-opt" data-pay="netbanking"><i class="ti ti-building-bank"></i><div class="pay-opt-t">Net banking</div></div>
+      <div class="pay-note">Payments are processed securely via Razorpay / Wix Payments.</div>
+    </div>
+  </div>
+  <div class="summary"><div class="co-panel"><h3>Order summary</h3>
+    ${cart.map((c,i)=>`<div class="sum-item"><div><div class="sum-item-t">${c.title}</div><div class="sum-item-ty">${c.variantLabel||c.type}</div><span class="sum-remove" data-rm="${i}">Remove</span></div><div class="sum-item-p">${fmt(c.price)}</div></div>`).join('')}
+    <div class="sum-row"><span>Subtotal</span><span>${fmt(mrpTotal)}</span></div>
+    ${saved>0?`<div class="sum-row" style="color:var(--green);font-weight:600"><span>Savings</span><span>− ${fmt(saved)}</span></div>`:''}
+    ${appliedCoupon?`<div class="sum-row" style="color:var(--green);font-weight:600"><span>Coupon (${appliedCoupon.code})</span><span>− ${fmt(couponDiscount)}</span></div>`:''}
+    <div class="coupon-row"><input id="couponInput" placeholder="Coupon code"/><button id="couponApply" type="button">Apply</button></div>
+    <div class="sum-total"><span>Total</span><span>${fmt(grandTotal)}</span></div>
+    <button class="co-pay-btn" id="payNow">Pay ${fmt(grandTotal)}</button>
+  </div></div></div>`;
+  body.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removeFromCart(Number(b.dataset.rm)));
+  body.querySelectorAll('.pay-opt').forEach(o=>o.onclick=()=>{body.querySelectorAll('.pay-opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');});
+  document.getElementById('couponApply').onclick=()=>{const code=(document.getElementById('couponInput').value||'').trim().toUpperCase();if(code==='MBA10'){appliedCoupon={code,pct:10};showToast('Coupon applied — 10% off');renderCheckout();}else{showToast('Invalid coupon code');}};
+  document.getElementById('payNow').onclick=()=>{const n=(body.querySelector('input[placeholder="Ananya Sharma"]').value||'').trim(),e=(body.querySelector('input[type="email"]').value||'').trim();if(!n||!e){showToast('Please enter your name and email');return;}openModal('paid',{total:grandTotal});};
+}
+
+/* ===== CART DRAWER ===== */
+function openCartDrawer(){renderCartDrawer();document.getElementById('cartDrawer').classList.add('open');document.getElementById('drawerOverlay').classList.add('open');}
+function closeCartDrawer(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
+function renderCartDrawer(){
+  const body=document.getElementById('cartDrawerBody'),foot=document.getElementById('cartDrawerFoot');
+  if(!cart.length){body.innerHTML='<div class="cd-empty">Your cart is empty.</div>';foot.innerHTML='';return;}
+  body.innerHTML=cart.map((c,i)=>`<div class="cd-item"><div><div class="cd-item-t">${c.title}</div><div class="cd-item-v">${c.variantLabel||c.type}</div><span class="cd-remove" data-rmd="${i}">Remove</span></div><div class="cd-item-p">${fmt(c.price)}</div></div>`).join('');
+  body.querySelectorAll('[data-rmd]').forEach(b=>b.onclick=()=>{cart.splice(Number(b.dataset.rmd),1);syncCart();renderCartDrawer();});
+  const total=cart.reduce((s,c)=>s+c.price,0);
+  foot.innerHTML=`<div class="sum-total" style="border-top:none;padding-top:0;margin-top:0;font-size:18px"><span>Total</span><span>${fmt(total)}</span></div><button class="co-pay-btn" id="drawerCheckout">Go to checkout</button>`;
+  document.getElementById('drawerCheckout').onclick=()=>{closeCartDrawer();goToCheckout();};
+}
+document.getElementById('cartBtn').onclick=openCartDrawer;
+document.getElementById('cartBtnMobile').onclick=openCartDrawer;
+document.getElementById('drawerClose').onclick=closeCartDrawer;
+document.getElementById('drawerOverlay').onclick=closeCartDrawer;
+
+/* ===== TESTI MODAL ===== */
+function openTestiModal(){
+  document.getElementById('modalTestiGrid').innerHTML=TESTIMONIALS.map(t=>`<div class="testi-card" style="background:var(--surface);border:1px solid var(--line)"><div class="testi-avatar" style="background:var(--orange-light);color:var(--orange-dark)">${t.name.charAt(0)}</div><div class="testi-quote" style="color:var(--ink2)">"${t.quote}"</div><div class="testi-name" style="color:var(--navy)">${t.name}</div><div class="testi-meta">${t.school} · ${t.outcome}</div></div>`).join('');
+  document.getElementById('hofModalGrid').innerHTML=HOF.map(h=>`<div class="testi-card" style="background:var(--surface);border:1px solid var(--line)"><div class="testi-avatar" style="overflow:hidden;background:var(--surface2);padding:0"><img src="${IMG(h.img, 150)}" style="width:100%;height:100%;object-fit:cover" alt="${h.name}"/></div><div class="testi-quote" style="color:var(--ink2)">"${h.quote}"</div><div class="testi-name" style="color:var(--navy)">${h.name}</div><div class="testi-meta">${h.school} · ${h.company}</div></div>`).join('');
+  document.getElementById('testiModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeTestiModal(){
+  document.getElementById('testiModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('testiModalClose').onclick=closeTestiModal;
+document.getElementById('testiModal').addEventListener('click',e=>{if(e.target.id==='testiModal')closeTestiModal();});
+
+/* ===== MODAL ===== */
+const modalData={
+  login:()=>({ico:'ti-user-circle',title:'Member login',text:'This connects to your existing Wix Members Area once integrated.',action:'Got it',run:null}),
+  paid:c=>({ico:'ti-circle-check',title:'Enrollment confirmed',text:'Payment of '+fmt(c.total)+' received. Our team will reach out within 24 hours to onboard you.',action:'Done',run:()=>{cart=[];appliedCoupon=null;syncCart();goHome();}})
+};
+let modalCtx=null;
+function openModal(k,ctx){
+  const d=typeof modalData[k]==='function'?modalData[k](ctx):modalData[k];
+  modalCtx=d;
+  document.getElementById('modalIco').innerHTML='<i class="ti '+d.ico+'"></i>';
+  document.getElementById('modalTitle').textContent=d.title;
+  document.getElementById('modalText').textContent=d.text;
+  document.getElementById('modalAction').textContent=d.action;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.getElementById('modalClose').onclick=closeModal;
+document.getElementById('modalAction').onclick=()=>{if(modalCtx&&modalCtx.run)modalCtx.run();closeModal();};
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(b.dataset.modal==='testimonials')openTestiModal();
+  else openModal(b.dataset.modal);
+}));
+document.getElementById('loginBtn').onclick=()=>openModal('login');
+document.querySelectorAll('#loginBtnMobile').forEach(b=>b.onclick=()=>openModal('login'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeTestiModal();closeCartDrawer();}});
+
+/* ===== MOBILE CART ICON VISIBILITY ===== */
+function updateMobileCart(){
+  const w=window.innerWidth;
+  const mob=document.getElementById('cartBtnMobile');
+  const des=document.getElementById('cartBtn');
+  if(w<=900){mob.style.display='flex';des.style.display='none';}
+  else{mob.style.display='none';des.style.display='flex';}
+}
+window.addEventListener('resize',updateMobileCart);
+updateMobileCart();
+
+/* ===== INIT ===== */
+initTicker();
+renderHallOfFame();
+renderBenefitsCards();
+observeReveals(document);
 </script>
 </body>
 </html>
